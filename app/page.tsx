@@ -1,5 +1,6 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { Spinner } from "@/components/ui/spinner";
 import React, { useState } from "react";
 import Link from "next/link";
@@ -963,8 +964,7 @@ export default function Home() {
       </section>
 
       {/* Lead Capture Modal Component (Instructors) */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 animate-fade-in">
+      <Modal open={isModalOpen} onOpenChange={(o) => { if (!o) setIsModalOpen(false); }} title="Cadastro de instrutor">
           <div className="bg-card dark:bg-slate-900 border border-blue-600 rounded-2xl w-full max-w-md p-6 relative shadow-2xl overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-blue-600 to-rose-500" />
             
@@ -1086,8 +1086,7 @@ export default function Home() {
               </div>
             )}
           </div>
-        </div>
-      )}
+      </Modal>
 
       {/* Footer */}
       <footer className="w-full text-center py-8 text-muted-foreground dark:text-muted-foreground text-[10px] z-10 border-t border-border dark:border-slate-900 bg-card dark:bg-slate-950 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto px-6 gap-4 sm:gap-0 transition-colors duration-300">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { toast } from "sonner";
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -541,7 +542,7 @@ export default function InstructorsPage() {
 
       {/* Booking Calendar Dialog Modal */}
       {selectedInstructor && (
-        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in-up overflow-y-auto">
+      <Modal open onOpenChange={(o) => { if (!o) setSelectedInstructor(null); }} title="Agendar aula" className="overflow-y-auto">
           <div className="bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative my-8 text-foreground dark:text-white transition-colors duration-300">
             <button
               onClick={() => setSelectedInstructor(null)}
@@ -759,7 +760,7 @@ export default function InstructorsPage() {
               </div>
             )}
           </div>
-        </div>
+      </Modal>
       )}
 
       {/* Footer */}

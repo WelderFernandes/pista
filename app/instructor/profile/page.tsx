@@ -1,7 +1,7 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import { useApp } from "@/lib/context";
 import { getVehicleBrandsAction, getVehicleModelsAction } from "@/app/actions";
 import { Input } from "@/components/ui/input";
@@ -29,12 +29,7 @@ export default function InstructorProfile() {
   const [showNameSuggestions, setShowNameSuggestions] = useState(false);
   const [showCatDropdown, setShowCatDropdown] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   // DB Autocomplete states
   const [dbBrands, setDbBrands] = useState<{ id: string; name: string; type: string }[]>([]);
@@ -266,8 +261,7 @@ export default function InstructorProfile() {
       </section>
 
       {/* Add Vehicle Modal Overlay */}
-      {isModalOpen && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <Modal open={isModalOpen} onOpenChange={(o) => { if (!o) setIsModalOpen(false); }} title="Adicionar veículo">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full animate-scale-up">
             <div className="flex justify-between items-center mb-5 pb-3 border-b border-border dark:border-slate-800">
               <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider text-[11px]">Novo Veículo na Frota</h3>
@@ -518,13 +512,11 @@ export default function InstructorProfile() {
               </button>
             </form>
           </div>
-        </div>,
-        document.body
-      )}
+      </Modal>
 
       {/* View Vehicle Modal Overlay */}
-      {isViewModalOpen && mounted && selectedVehicle && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      {isViewModalOpen && selectedVehicle && (
+      <Modal open onOpenChange={(o) => { if (!o) setIsViewModalOpen(false); }} title="Detalhes do veículo">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-sm w-full animate-scale-up">
             <div className="flex justify-between items-center mb-5 pb-3 border-b border-border dark:border-slate-800">
               <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider text-[11px]">Detalhes do Veículo</h3>
@@ -581,13 +573,12 @@ export default function InstructorProfile() {
               </div>
             </div>
           </div>
-        </div>,
-        document.body
+      </Modal>
       )}
 
       {/* Edit Vehicle Modal Overlay */}
-      {isEditModalOpen && mounted && selectedVehicle && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      {isEditModalOpen && selectedVehicle && (
+      <Modal open onOpenChange={(o) => { if (!o) setIsEditModalOpen(false); }} title="Editar veículo">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full animate-scale-up">
             <div className="flex justify-between items-center mb-5 pb-3 border-b border-border dark:border-slate-800">
               <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider text-[11px]">Editar Veículo</h3>
@@ -841,8 +832,7 @@ export default function InstructorProfile() {
               </button>
             </form>
           </div>
-        </div>,
-        document.body
+      </Modal>
       )}
     </div>
   );
