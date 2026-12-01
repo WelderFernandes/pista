@@ -156,7 +156,7 @@ function AcceptInvitationContent() {
                   Você está logado como <span className="underline">{session.user.email}</span>, mas este convite foi enviado para <span className="underline">{invitation.email}</span>. Saia e entre com o e-mail convidado para aceitar.
                 </p>
                 <Link
-                  href="/login"
+                  href="/login/instrutor"
                   className="w-full rounded-xl bg-primary p-3 text-center text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
                 >
                   Entrar com outro e-mail
@@ -173,7 +173,7 @@ function AcceptInvitationContent() {
                 Você precisa estar logado para aceitar este convite. Se ainda não possui conta, cadastre-se com o e-mail convidado.
               </p>
               <Link
-                href={`/login?profile=instructor&email=${encodeURIComponent(invitation.email)}`}
+                href={`/login/instrutor?email=${encodeURIComponent(invitation.email)}`}
                 className="w-full rounded-xl bg-primary p-3 text-center text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Cadastrar ou entrar para aceitar

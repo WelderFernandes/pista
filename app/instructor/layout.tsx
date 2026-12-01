@@ -23,7 +23,7 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
 
   useEffect(() => {
     if (!isPending && !session?.user.id) {
-      router.push("/login");
+      router.push("/login/instrutor");
     }
   }, [session, router, isPending]);
 

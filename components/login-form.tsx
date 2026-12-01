@@ -16,10 +16,16 @@ import Image from "next/image";
 
 type FormData = z.infer<typeof signUpSchema>;
 
-export function LoginForm() {
+export type AuthProfile = "instructor" | "student";
+export type AuthMode = "login" | "signup";
+
+/**
+ * Formulário de entrar ou cadastrar, separado por perfil.
+ * Cada perfil tem suas próprias rotas (/login/instrutor, /login/aluno, /cadastro/...),
+ * então o perfil e o modo vêm das props, não de abas.
+ */
+export function LoginForm({ profile, mode }: { profile: AuthProfile; mode: AuthMode }) {
   const router = useRouter();
-  const [mode, setMode] = useState<"login" | "signup">("login");
-  const [profile, setProfile] = useState<"instructor" | "student">("instructor");
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -44,18 +50,12 @@ export function LoginForm() {
       const queryName = params.get("name");
       const queryEmail = params.get("email");
 
-      if (queryProfile === "instructor" || queryProfile === "student") {
-        setTimeout(() => {
-          setProfile(queryProfile);
-        }, 0);
-      }
-
+      // Preenche o e-mail convidado (login ou cadastro). Nome e autoescola só no cadastro.
       if (queryName || queryEmail) {
         setTimeout(() => {
-          setMode("signup");
-          const defaultName = queryName || "";
+          const defaultName = mode === "signup" ? (queryName || "") : "";
           const defaultEmail = queryEmail || "";
-          const defaultOrgName = queryProfile === "instructor" && defaultName ? `Aulas de ${defaultName}` : "";
+          const defaultOrgName = mode === "signup" && profile === "instructor" && defaultName ? `Aulas de ${defaultName}` : "";
 
           reset({
             name: defaultName,
@@ -67,7 +67,7 @@ export function LoginForm() {
         }, 0);
       }
     }
-  }, [reset]);
+  }, [reset, mode, profile]);
 
   const slugify = (text: string) => {
     return text
@@ -214,30 +214,6 @@ export function LoginForm() {
                   ? "Preencha as informações para registrar sua Autoescola."
                   : "Preencha os campos para iniciar sua jornada de aprendizado.")}
             </p>
-          </div>
-
-          {/* Profile Tabs Selector */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-muted border border-border dark:bg-card rounded-2xl mb-6">
-            <button
-              type="button"
-              onClick={() => setProfile("instructor")}
-              className={`py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${profile === "instructor"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/10"
-                : "text-muted-foreground hover:text-foreground dark:hover:text-foreground"
-                }`}
-            >
-              Sou Instrutor
-            </button>
-            <button
-              type="button"
-              onClick={() => setProfile("student")}
-              className={`py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${profile === "student"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-500/10"
-                : "text-muted-foreground hover:text-foreground dark:hover:text-foreground"
-                }`}
-            >
-              Sou Aluno
-            </button>
           </div>
 
           {error && (
@@ -434,28 +410,23 @@ export function LoginForm() {
             </Button>
           </form>
 
-          <div className="mt-8 text-center text-xs text-muted-foreground">
+          <div className="mt-8 text-center text-xs text-muted-foreground flex flex-col gap-2">
             {mode === "login" ? (
-              <>
+              <p>
                 {profile === "instructor" ? "Deseja cadastrar sua Autoescola? " : "Ainda não tem conta de aluno? "}
-                <button
-                  onClick={() => { setMode("signup"); setError(""); setSuccess(""); reset(); }}
-                  className="font-bold text-foreground hover:underline cursor-pointer"
-                >
-                  Registre-se agora
-                </button>
-              </>
+                <Link href={`/cadastro/${profile === "instructor" ? "instrutor" : "aluno"}`} className="font-bold text-foreground hover:underline" onClick={() => { setError(""); setSuccess(""); }}>
+                  Cadastre-se
+                </Link>
+              </p>
             ) : (
-              <>
+              <p>
                 Já possui uma conta ativa?{" "}
-                <button
-                  onClick={() => { setMode("login"); setError(""); setSuccess(""); reset(); }}
-                  className="font-bold text-foreground hover:underline cursor-pointer"
-                >
-                  Faça login aqui
-                </button>
-              </>
+                <Link href={`/login/${profile === "instructor" ? "instrutor" : "aluno"}`} className="font-bold text-foreground hover:underline" onClick={() => { setError(""); setSuccess(""); }}>
+                  Faça login
+                </Link>
+              </p>
             )}
+            <Link href="/login" className="hover:underline">Trocar perfil</Link>
           </div>
         </div>
       </div>
