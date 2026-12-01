@@ -256,7 +256,7 @@ export function useHomePage() {
       setTimeout(() => {
         setIsModalOpen(false);
         setFormData({ name: "", email: "", phone: "" });
-        window.location.href = `/login?profile=instructor&name=${encodeURIComponent(formData.name)}&email=${encodeURIComponent(formData.email)}`;
+        window.location.href = `/cadastro/instrutor?name=${encodeURIComponent(formData.name)}&email=${encodeURIComponent(formData.email)}`;
       }, 2500);
     }, 1500);
   };

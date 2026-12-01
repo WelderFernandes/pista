@@ -146,7 +146,7 @@ export function InstructorHeader({ isCollapsed, toggleCollapse }: InstructorHead
             <DropdownMenuItem
               onClick={async () => {
                 await authClient.signOut();
-                window.location.href = "/login";
+                window.location.href = "/login/instrutor";
               }}
               className="flex items-center gap-2 px-2.5 py-2 text-xs cursor-pointer text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 dark:text-red-400 rounded-lg font-semibold"
             >

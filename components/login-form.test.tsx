@@ -59,7 +59,7 @@ describe("LoginForm Prefill Flow", () => {
       },
     });
 
-    render(<LoginForm />);
+    render(<LoginForm profile="instructor" mode="signup" />);
 
     // Wait for the useEffect and setTimeout to trigger state updates
     await waitFor(() => {

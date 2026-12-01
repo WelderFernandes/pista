@@ -161,7 +161,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
             <DropdownMenuItem
               onClick={async () => {
                 await authClient.signOut();
-                window.location.href = "/login";
+                window.location.href = "/login/aluno";
               }}
               className="flex items-center gap-2 px-2 py-1.5 text-xs cursor-pointer text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20 dark:text-red-400 rounded-lg"
             >
