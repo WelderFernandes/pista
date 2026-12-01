@@ -76,7 +76,7 @@ export default function StudentAgenda() {
 
       {/* Classes list */}
       <section className="bg-card p-6 rounded-2xl border border-border shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col gap-4">
-        <h3 className="text-sm font-bold text-foreground border-b border-slate-50 pb-3">Cronograma de Aulas</h3>
+        <h3 className="text-sm font-bold text-foreground border-b border-border pb-3">Cronograma de Aulas</h3>
 
         {studentClasses.length === 0 ? (
           <EmptyState title="Nenhuma aula agendada ainda." className="py-6" />
@@ -89,10 +89,10 @@ export default function StudentAgenda() {
               >
                 <div>
                   <h4 className="text-xs font-bold text-foreground">{item.type}</h4>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <p className="text-[10px] text-muted-foreground mt-0.5">
                     {new Date(item.date + "T00:00:00").toLocaleDateString("pt-BR", { day: 'numeric', month: 'short' })} • {item.duration}
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Ponto de Encontro: {item.meetingPoint}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">Ponto de Encontro: {item.meetingPoint}</p>
                 </div>
                 <div className="text-right">
                   <span className={`inline-block px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase ${
@@ -103,7 +103,7 @@ export default function StudentAgenda() {
                   }`}>
                     {item.status}
                   </span>
-                  <p className="text-[10px] text-slate-400 mt-1">Prof: {item.instructorName}</p>
+                  <p className="text-[10px] text-muted-foreground mt-1">Prof: {item.instructorName}</p>
                   {item.status === "Concluída" && (
                     <button
                       onClick={() => {
@@ -122,28 +122,28 @@ export default function StudentAgenda() {
         )}
       </section>      {/* Request Modal */}
       <Modal open={showRequestModal} onOpenChange={(o) => { if (!o) setShowRequestModal(false); }} title="Solicitar aula">
-          <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
+          <div className="bg-card border border-border/50 dark:border-border rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
             <button
               onClick={() => setShowRequestModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-muted-foreground dark:hover:text-slate-200 cursor-pointer p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground cursor-pointer p-1 hover:bg-muted dark:hover:bg-card rounded-full"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider mb-5 pb-3 border-b border-border dark:border-slate-800">
+            <h3 className="text-sm font-black text-foreground uppercase tracking-wider mb-5 pb-3 border-b border-border">
               Solicitar Agendamento
             </h3>
 
             <form onSubmit={handleRequestClass} className="flex flex-col gap-4">
               <div>
-                <Label htmlFor="classType" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Tipo de Aula</Label>
+                <Label htmlFor="classType" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Tipo de Aula</Label>
                 <div className="mt-1">
                   <select
                     id="classType"
                     value={classType}
                     onChange={(e) => setClassType(e.target.value)}
-                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
+                    className="w-full rounded-xl border border-border bg-card p-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-border transition-colors duration-200 cursor-pointer font-medium"
                   >
                     <option value="Aula de Baliza">Aula de Baliza</option>
                     <option value="Prática de Direção">Prática de Direção</option>
@@ -154,7 +154,7 @@ export default function StudentAgenda() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label htmlFor="classDate" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Data Desejada</Label>
+                  <Label htmlFor="classDate" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Data Desejada</Label>
                   <div className="mt-1">
                     <Input
                       type="date"
@@ -166,13 +166,13 @@ export default function StudentAgenda() {
                   </div>
                 </div>
                 <div>
-                  <Label htmlFor="classTime" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Horário de Início</Label>
+                  <Label htmlFor="classTime" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Horário de Início</Label>
                   <div className="mt-1">
                     <select
                       id="classTime"
                       value={classTime}
                       onChange={(e) => setClassTime(e.target.value)}
-                      className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
+                      className="w-full rounded-xl border border-border bg-card p-2.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-border transition-colors duration-200 cursor-pointer font-medium"
                     >
                       <option value="08:00">08:00</option>
                       <option value="09:40">09:40</option>
@@ -187,7 +187,7 @@ export default function StudentAgenda() {
               </div>
 
               <div>
-                <Label htmlFor="meetingPoint" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Ponto de Encontro</Label>
+                <Label htmlFor="meetingPoint" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Ponto de Encontro</Label>
                 <div className="mt-1">
                   <Input
                     type="text"
@@ -202,7 +202,7 @@ export default function StudentAgenda() {
 
               <Button
                 type="submit"
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-white dark:text-foreground font-bold text-xs h-10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-foreground font-bold text-xs h-10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
               >
                 Enviar Solicitação
               </Button>

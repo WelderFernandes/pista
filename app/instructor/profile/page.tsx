@@ -147,30 +147,30 @@ export default function InstructorProfile() {
     <div className="flex flex-col gap-6 animate-fade-in-up pb-10">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-black tracking-tight text-foreground dark:text-white">Perfil e Veículo</h2>
-        <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mt-0.5">Gerencie suas informações profissionais e dados do automóvel</p>
+        <h2 className="text-2xl font-black tracking-tight text-foreground">Perfil e Veículo</h2>
+        <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mt-0.5">Gerencie suas informações profissionais e dados do automóvel</p>
       </div>
 
       {/* Instructor Information */}
-      <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <Avatar className="w-16 h-16 border border-border/50 dark:border-slate-800 shadow-xs">
+      <section className="bg-card/80 dark:bg-card/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <Avatar className="w-16 h-16 border border-border/50 dark:border-border shadow-xs">
           {userImage && <AvatarImage src={userImage} alt={userName} />}
-          <AvatarFallback className="bg-slate-100 dark:bg-slate-950 text-muted-foreground flex items-center justify-center">
-            <UserIcon className="w-6 h-6 text-slate-400" />
+          <AvatarFallback className="bg-muted dark:bg-card text-muted-foreground flex items-center justify-center">
+            <UserIcon className="w-6 h-6 text-muted-foreground" />
           </AvatarFallback>
         </Avatar>
         <div className="flex-1 text-center sm:text-left">
-          <h3 className="text-base font-black text-foreground dark:text-white">{userName}</h3>
+          <h3 className="text-base font-black text-foreground">{userName}</h3>
           <p className="text-[10px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider mt-0.5">Instrutor Credenciado Detran • Credencial #94827-C</p>
           
           <div className="grid grid-cols-2 gap-4 mt-5 text-left max-w-md">
             <div>
-              <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider block">E-mail</span>
-              <span className="text-xs font-bold text-foreground dark:text-slate-200 block truncate">{userEmail}</span>
+              <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-wider block">E-mail</span>
+              <span className="text-xs font-bold text-foreground block truncate">{userEmail}</span>
             </div>
             <div>
-              <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider block">Categorias Habilitadas</span>
-              <span className="text-xs font-bold text-foreground dark:text-slate-200">
+              <span className="text-[8px] text-muted-foreground font-bold uppercase tracking-wider block">Categorias Habilitadas</span>
+              <span className="text-xs font-bold text-foreground">
                 {settings?.categories && settings.categories.length > 0
                   ? settings.categories.join(", ")
                   : "B"}
@@ -181,10 +181,10 @@ export default function InstructorProfile() {
       </section>
 
       {/* Vehicle details */}
-      <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
-        <div className="flex justify-between items-center mb-5 border-b border-border/30 dark:border-slate-800 pb-3">
+      <section className="bg-card/80 dark:bg-card/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+        <div className="flex justify-between items-center mb-5 border-b border-border/30 dark:border-border pb-3">
           <div className="flex items-center gap-3">
-            <h3 className="text-xs font-black text-foreground dark:text-white uppercase tracking-wider text-[9px]">Veículos de Instrução ({vehicles.length})</h3>
+            <h3 className="text-xs font-black text-foreground uppercase tracking-wider text-[9px]">Veículos de Instrução ({vehicles.length})</h3>
             <span className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-100/50 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
               Frota Ativa
             </span>
@@ -192,28 +192,28 @@ export default function InstructorProfile() {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="px-3 py-1 bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-white dark:text-foreground text-[10px] font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer uppercase tracking-wider"
+            className="px-3 py-1 bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-foreground text-[10px] font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer uppercase tracking-wider"
           >
             + Adicionar Veículo
           </button>
         </div>
 
         {vehicles.length === 0 ? (
-          <div className="text-center py-10 border border-dashed border-border dark:border-slate-800 rounded-2xl bg-muted/50 dark:bg-slate-950/20">
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">Nenhum veículo cadastrado na frota</p>
-            <p className="text-[10px] text-slate-400 mt-1">Clique em + Adicionar Veículo para cadastrar o primeiro.</p>
+          <div className="text-center py-10 border border-dashed border-border rounded-2xl bg-muted/50 dark:bg-card/20">
+            <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Nenhum veículo cadastrado na frota</p>
+            <p className="text-[10px] text-muted-foreground mt-1">Clique em + Adicionar Veículo para cadastrar o primeiro.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {vehicles.map((v) => (
               <div
                 key={v.id}
-                className="bg-muted/50 dark:bg-slate-950/20 border border-border/40 dark:border-slate-800 rounded-2xl p-4 transition-all hover:border-slate-400 dark:hover:border-slate-800 relative overflow-hidden group min-h-[92px] flex flex-col justify-center"
+                className="bg-muted/50 dark:bg-card/20 border border-border/40 dark:border-border rounded-2xl p-4 transition-all hover:border-border dark:hover:border-border relative overflow-hidden group min-h-[92px] flex flex-col justify-center"
               >
                 {/* Content block that blurs on hover */}
                 <div className="transition-all duration-300 group-hover:blur-[2px] group-hover:opacity-30 flex flex-col gap-2.5">
                   <div className="flex justify-between items-start">
-                    <span className="text-xs font-black text-foreground dark:text-white">
+                    <span className="text-xs font-black text-foreground">
                       {v.brand || ""} {v.name}
                     </span>
                     <span className="bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400 border border-blue-100/50 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
@@ -221,15 +221,15 @@ export default function InstructorProfile() {
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                    <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="bg-muted text-muted-foreground dark:bg-card text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                       Placa: {v.plate || "N/D"}
                     </span>
                     {v.color && (
-                      <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="bg-muted text-muted-foreground dark:bg-card text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Cor: {v.color}
                       </span>
                     )}
-                    <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="bg-muted text-muted-foreground dark:bg-card text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                       {v.automatic ? "Automático" : "Manual"}
                     </span>
                   </div>
@@ -240,7 +240,7 @@ export default function InstructorProfile() {
                   <button
                     type="button"
                     onClick={() => handleViewVehicle(v)}
-                    className="w-8 h-8 rounded-lg bg-card dark:bg-slate-900 border border-border/60 dark:border-slate-800 flex items-center justify-center text-foreground dark:text-slate-200 shadow-sm hover:scale-[1.08] active:scale-[0.95] hover:bg-muted dark:hover:bg-slate-800 transition-all cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-card border border-border/60 dark:border-border flex items-center justify-center text-foreground shadow-sm hover:scale-[1.08] active:scale-[0.95] hover:bg-muted dark:hover:bg-card transition-all cursor-pointer"
                     title="Visualizar"
                   >
                     <EyeIcon className="w-4 h-4" />
@@ -248,7 +248,7 @@ export default function InstructorProfile() {
                   <button
                     type="button"
                     onClick={() => handleEditVehicle(v)}
-                    className="w-8 h-8 rounded-lg bg-card dark:bg-slate-900 border border-border/60 dark:border-slate-800 flex items-center justify-center text-foreground dark:text-slate-200 shadow-sm hover:scale-[1.08] active:scale-[0.95] hover:bg-muted dark:hover:bg-slate-800 transition-all cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-card border border-border/60 dark:border-border flex items-center justify-center text-foreground shadow-sm hover:scale-[1.08] active:scale-[0.95] hover:bg-muted dark:hover:bg-card transition-all cursor-pointer"
                     title="Editar"
                   >
                     <PencilIcon className="w-4 h-4" />
@@ -262,13 +262,13 @@ export default function InstructorProfile() {
 
       {/* Add Vehicle Modal Overlay */}
       <Modal open={isModalOpen} onOpenChange={(o) => { if (!o) setIsModalOpen(false); }} title="Adicionar veículo">
-          <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full animate-scale-up">
-            <div className="flex justify-between items-center mb-5 pb-3 border-b border-border dark:border-slate-800">
-              <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider text-[11px]">Novo Veículo na Frota</h3>
+          <div className="bg-card border border-border/50 dark:border-border rounded-3xl p-6 shadow-2xl max-w-md w-full animate-scale-up">
+            <div className="flex justify-between items-center mb-5 pb-3 border-b border-border">
+              <h3 className="text-sm font-black text-foreground uppercase tracking-wider text-[11px]">Novo Veículo na Frota</h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-muted-foreground dark:hover:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                className="text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground text-xs font-bold transition-colors cursor-pointer"
               >
                 ✕ Fechar
               </button>
@@ -278,7 +278,7 @@ export default function InstructorProfile() {
               <div className="grid grid-cols-2 gap-3">
                 {/* Brand input (Marca) */}
                 <div className="relative">
-                  <Label htmlFor="modalBrand" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Marca</Label>
+                  <Label htmlFor="modalBrand" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Marca</Label>
                   <Input
                     type="text"
                     id="modalBrand"
@@ -296,8 +296,8 @@ export default function InstructorProfile() {
                   />
                   {showBrandSuggestions && (
                     <>
-                      <div className="fixed inset-0 z-10" onClick={() => setShowBrandSuggestions(false)} />
-                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-xl shadow-lg z-25 py-1">
+                      <button type="button" aria-label="Fechar" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setShowBrandSuggestions(false)} />
+                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card border border-border rounded-xl shadow-lg z-25 py-1">
                         {dbBrands
                           .filter((b) => {
                             const matchesType =
@@ -320,7 +320,7 @@ export default function InstructorProfile() {
                                   setNewCategory("B");
                                 }
                               }}
-                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-slate-800 text-foreground dark:text-slate-200 cursor-pointer"
+                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-card text-foreground cursor-pointer"
                             >
                               {b.name}
                             </button>
@@ -333,7 +333,7 @@ export default function InstructorProfile() {
                           const matchesSearch = b.name.toLowerCase().includes(newBrand.toLowerCase());
                           return matchesType && matchesSearch;
                         }).length === 0 && (
-                          <div className="px-3 py-2 text-xs text-slate-400">
+                          <div className="px-3 py-2 text-xs text-muted-foreground">
                             Nenhuma sugestão
                           </div>
                         )}
@@ -344,7 +344,7 @@ export default function InstructorProfile() {
 
                 {/* Model input (Modelo) */}
                 <div className="relative">
-                  <Label htmlFor="modalName" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Modelo</Label>
+                  <Label htmlFor="modalName" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Modelo</Label>
                   <Input
                     type="text"
                     id="modalName"
@@ -363,8 +363,8 @@ export default function InstructorProfile() {
                   />
                   {showNameSuggestions && (
                     <>
-                      <div className="fixed inset-0 z-10" onClick={() => setShowNameSuggestions(false)} />
-                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-xl shadow-lg z-25 py-1">
+                      <button type="button" aria-label="Fechar" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setShowNameSuggestions(false)} />
+                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card border border-border rounded-xl shadow-lg z-25 py-1">
                         {(() => {
                           const filtered = dbModels.filter((m) => {
                             const matchesType =
@@ -377,7 +377,7 @@ export default function InstructorProfile() {
 
                           if (filtered.length === 0) {
                             return (
-                              <div className="px-3 py-2 text-xs text-slate-400">
+                              <div className="px-3 py-2 text-xs text-muted-foreground">
                                 Nenhuma sugestão
                               </div>
                             );
@@ -396,7 +396,7 @@ export default function InstructorProfile() {
                                   setNewCategory("B");
                                 }
                               }}
-                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-slate-800 text-foreground dark:text-slate-200 cursor-pointer"
+                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-card text-foreground cursor-pointer"
                             >
                               {m.name}
                             </button>
@@ -411,20 +411,20 @@ export default function InstructorProfile() {
               <div className="grid grid-cols-3 gap-2">
                 {/* Custom Category Dropdown */}
                 <div className="relative">
-                  <Label className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Categoria CNH</Label>
+                  <Label className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Categoria CNH</Label>
                   <div className="relative">
                     <button
                       type="button"
                       onClick={() => setShowCatDropdown(!showCatDropdown)}
-                      className="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 text-xs text-foreground dark:text-white flex items-center justify-between cursor-pointer text-left font-medium"
+                      className="w-full h-10 px-3 rounded-xl border border-border bg-card text-xs text-foreground flex items-center justify-between cursor-pointer text-left font-medium"
                     >
                       <span>{newCategory}</span>
-                      <span className="text-slate-400 text-[8px]">▼</span>
+                      <span className="text-muted-foreground text-[8px]">▼</span>
                     </button>
                     {showCatDropdown && (
                       <>
-                        <div className="fixed inset-0 z-10" onClick={() => setShowCatDropdown(false)} />
-                        <div className="absolute left-0 right-0 mt-1 bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-xl shadow-lg z-25 py-1">
+                        <button type="button" aria-label="Fechar" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setShowCatDropdown(false)} />
+                        <div className="absolute left-0 right-0 mt-1 bg-card border border-border rounded-xl shadow-lg z-25 py-1">
                           {["B", "A", "C", "D"].map((cat) => (
                             <button
                               key={cat}
@@ -433,8 +433,8 @@ export default function InstructorProfile() {
                                 setNewCategory(cat);
                                 setShowCatDropdown(false);
                               }}
-                              className={`w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-slate-800 text-foreground dark:text-slate-200 cursor-pointer font-bold ${
-                                newCategory === cat ? "bg-muted dark:bg-slate-800" : ""
+                              className={`w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-card text-foreground dark:text-foreground cursor-pointer font-bold ${
+                                newCategory === cat ? "bg-muted dark:bg-card" : ""
                               }`}
                             >
                               Cat. {cat}
@@ -448,7 +448,7 @@ export default function InstructorProfile() {
 
                 {/* Placa */}
                 <div>
-                  <Label htmlFor="modalPlate" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Placa</Label>
+                  <Label htmlFor="modalPlate" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Placa</Label>
                   <Input
                     type="text"
                     id="modalPlate"
@@ -461,7 +461,7 @@ export default function InstructorProfile() {
 
                 {/* Cor */}
                 <div>
-                  <Label htmlFor="modalColor" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Cor</Label>
+                  <Label htmlFor="modalColor" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Cor</Label>
                   <Input
                     type="text"
                     id="modalColor"
@@ -475,15 +475,15 @@ export default function InstructorProfile() {
 
               {/* Transmission Type Selector */}
               <div>
-                <Label className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1.5">Câmbio / Transmissão</Label>
+                <Label className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1.5">Câmbio / Transmissão</Label>
                 <div className="flex items-center gap-2 mt-1">
                   <button
                     type="button"
                     onClick={() => setNewAutomatic(false)}
                     className={`px-4 py-1.5 rounded-xl border text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
                       !newAutomatic
-                        ? "bg-slate-900 border-slate-900 text-white dark:bg-card dark:border-white dark:text-foreground shadow-sm"
-                        : "bg-card dark:bg-slate-950 border-border dark:border-slate-800 text-muted-foreground dark:text-slate-400"
+                        ? "bg-slate-900 border-border text-foreground dark:bg-card dark:border-white shadow-sm"
+                        : "bg-card border-border text-muted-foreground"
                     }`}
                   >
                     Manual
@@ -493,8 +493,8 @@ export default function InstructorProfile() {
                     onClick={() => setNewAutomatic(true)}
                     className={`px-4 py-1.5 rounded-xl border text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
                       newAutomatic
-                        ? "bg-slate-900 border-slate-900 text-white dark:bg-card dark:border-white dark:text-foreground shadow-sm"
-                        : "bg-card dark:bg-slate-950 border-border dark:border-slate-800 text-muted-foreground dark:text-slate-400"
+                        ? "bg-slate-900 border-border text-foreground dark:bg-card dark:border-white shadow-sm"
+                        : "bg-card border-border text-muted-foreground"
                     }`}
                   >
                     Automático
@@ -506,7 +506,7 @@ export default function InstructorProfile() {
               <button
                 type="submit"
                 disabled={isAdding}
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-white dark:text-foreground font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-foreground font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
               >
                 {isAdding ? "Adicionando..." : "Confirmar Cadastro"}
               </button>
@@ -517,32 +517,32 @@ export default function InstructorProfile() {
       {/* View Vehicle Modal Overlay */}
       {isViewModalOpen && selectedVehicle && (
       <Modal open onOpenChange={(o) => { if (!o) setIsViewModalOpen(false); }} title="Detalhes do veículo">
-          <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-sm w-full animate-scale-up">
-            <div className="flex justify-between items-center mb-5 pb-3 border-b border-border dark:border-slate-800">
-              <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider text-[11px]">Detalhes do Veículo</h3>
+          <div className="bg-card border border-border/50 dark:border-border rounded-3xl p-6 shadow-2xl max-w-sm w-full animate-scale-up">
+            <div className="flex justify-between items-center mb-5 pb-3 border-b border-border">
+              <h3 className="text-sm font-black text-foreground uppercase tracking-wider text-[11px]">Detalhes do Veículo</h3>
               <button
                 type="button"
                 onClick={() => {
                   setIsViewModalOpen(false);
                   setSelectedVehicle(null);
                 }}
-                className="text-slate-400 hover:text-muted-foreground dark:hover:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                className="text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground text-xs font-bold transition-colors cursor-pointer"
               >
                 ✕ Fechar
               </button>
             </div>
 
             <div className="flex flex-col gap-4 text-xs">
-              <div className="bg-muted dark:bg-slate-950 p-4 rounded-2xl border border-border/40 dark:border-slate-800 flex flex-col gap-3">
+              <div className="bg-muted dark:bg-card p-4 rounded-2xl border border-border/40 dark:border-border flex flex-col gap-3">
                 <div>
-                  <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider mb-0.5">Veículo</span>
-                  <span className="text-xs font-black text-foreground dark:text-white">
+                  <span className="text-[9px] uppercase font-bold text-muted-foreground block tracking-wider mb-0.5">Veículo</span>
+                  <span className="text-xs font-black text-foreground">
                     {selectedVehicle.brand || ""} {selectedVehicle.name}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider mb-0.5">Categoria CNH</span>
+                    <span className="text-[9px] uppercase font-bold text-muted-foreground block tracking-wider mb-0.5">Categoria CNH</span>
                     <div>
                       <span className="bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400 border border-blue-100/50 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Cat. {selectedVehicle.category}
@@ -550,22 +550,22 @@ export default function InstructorProfile() {
                     </div>
                   </div>
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider mb-0.5">Placa</span>
-                    <span className="font-bold text-foreground dark:text-slate-200">
+                    <span className="text-[9px] uppercase font-bold text-muted-foreground block tracking-wider mb-0.5">Placa</span>
+                    <span className="font-bold text-foreground">
                       {selectedVehicle.plate || "Não Informada"}
                     </span>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider mb-0.5">Cor</span>
-                    <span className="font-bold text-foreground dark:text-slate-200">
+                    <span className="text-[9px] uppercase font-bold text-muted-foreground block tracking-wider mb-0.5">Cor</span>
+                    <span className="font-bold text-foreground">
                       {selectedVehicle.color || "Não Informada"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider mb-0.5">Câmbio</span>
-                    <span className="font-bold text-foreground dark:text-slate-200">
+                    <span className="text-[9px] uppercase font-bold text-muted-foreground block tracking-wider mb-0.5">Câmbio</span>
+                    <span className="font-bold text-foreground">
                       {selectedVehicle.automatic ? "Automático" : "Manual"}
                     </span>
                   </div>
@@ -579,16 +579,16 @@ export default function InstructorProfile() {
       {/* Edit Vehicle Modal Overlay */}
       {isEditModalOpen && selectedVehicle && (
       <Modal open onOpenChange={(o) => { if (!o) setIsEditModalOpen(false); }} title="Editar veículo">
-          <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full animate-scale-up">
-            <div className="flex justify-between items-center mb-5 pb-3 border-b border-border dark:border-slate-800">
-              <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider text-[11px]">Editar Veículo</h3>
+          <div className="bg-card border border-border/50 dark:border-border rounded-3xl p-6 shadow-2xl max-w-md w-full animate-scale-up">
+            <div className="flex justify-between items-center mb-5 pb-3 border-b border-border">
+              <h3 className="text-sm font-black text-foreground uppercase tracking-wider text-[11px]">Editar Veículo</h3>
               <button
                 type="button"
                 onClick={() => {
                   setIsEditModalOpen(false);
                   setSelectedVehicle(null);
                 }}
-                className="text-slate-400 hover:text-muted-foreground dark:hover:text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+                className="text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground text-xs font-bold transition-colors cursor-pointer"
               >
                 ✕ Fechar
               </button>
@@ -598,7 +598,7 @@ export default function InstructorProfile() {
               <div className="grid grid-cols-2 gap-3">
                 {/* Brand input (Marca) */}
                 <div className="relative">
-                  <Label htmlFor="editBrand" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Marca</Label>
+                  <Label htmlFor="editBrand" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Marca</Label>
                   <Input
                     type="text"
                     id="editBrand"
@@ -616,8 +616,8 @@ export default function InstructorProfile() {
                   />
                   {showBrandSuggestions && (
                     <>
-                      <div className="fixed inset-0 z-10" onClick={() => setShowBrandSuggestions(false)} />
-                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-xl shadow-lg z-25 py-1">
+                      <button type="button" aria-label="Fechar" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setShowBrandSuggestions(false)} />
+                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card border border-border rounded-xl shadow-lg z-25 py-1">
                         {dbBrands
                           .filter((b) => {
                             const matchesType =
@@ -640,7 +640,7 @@ export default function InstructorProfile() {
                                   setNewCategory("B");
                                 }
                               }}
-                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-slate-800 text-foreground dark:text-slate-200 cursor-pointer"
+                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-card text-foreground cursor-pointer"
                             >
                               {b.name}
                             </button>
@@ -653,7 +653,7 @@ export default function InstructorProfile() {
                           const matchesSearch = b.name.toLowerCase().includes(newBrand.toLowerCase());
                           return matchesType && matchesSearch;
                         }).length === 0 && (
-                          <div className="px-3 py-2 text-xs text-slate-400">
+                          <div className="px-3 py-2 text-xs text-muted-foreground">
                             Nenhuma sugestão
                           </div>
                         )}
@@ -664,7 +664,7 @@ export default function InstructorProfile() {
 
                 {/* Model input (Modelo) */}
                 <div className="relative">
-                  <Label htmlFor="editName" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Modelo</Label>
+                  <Label htmlFor="editName" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Modelo</Label>
                   <Input
                     type="text"
                     id="editName"
@@ -683,8 +683,8 @@ export default function InstructorProfile() {
                   />
                   {showNameSuggestions && (
                     <>
-                      <div className="fixed inset-0 z-10" onClick={() => setShowNameSuggestions(false)} />
-                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-xl shadow-lg z-25 py-1">
+                      <button type="button" aria-label="Fechar" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setShowNameSuggestions(false)} />
+                      <div className="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-card border border-border rounded-xl shadow-lg z-25 py-1">
                         {(() => {
                           const filtered = dbModels.filter((m) => {
                             const matchesType =
@@ -697,7 +697,7 @@ export default function InstructorProfile() {
 
                           if (filtered.length === 0) {
                             return (
-                              <div className="px-3 py-2 text-xs text-slate-400">
+                              <div className="px-3 py-2 text-xs text-muted-foreground">
                                 Nenhuma sugestão
                               </div>
                             );
@@ -716,7 +716,7 @@ export default function InstructorProfile() {
                                   setNewCategory("B");
                                 }
                               }}
-                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-slate-800 text-foreground dark:text-slate-200 cursor-pointer"
+                              className="w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-card text-foreground cursor-pointer"
                             >
                               {m.name}
                             </button>
@@ -731,20 +731,20 @@ export default function InstructorProfile() {
               <div className="grid grid-cols-3 gap-2">
                 {/* Custom Category Dropdown */}
                 <div className="relative">
-                  <Label className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Categoria CNH</Label>
+                  <Label className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Categoria CNH</Label>
                   <div className="relative">
                     <button
                       type="button"
                       onClick={() => setShowCatDropdown(!showCatDropdown)}
-                      className="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 text-xs text-foreground dark:text-white flex items-center justify-between cursor-pointer text-left font-medium"
+                      className="w-full h-10 px-3 rounded-xl border border-border bg-card text-xs text-foreground flex items-center justify-between cursor-pointer text-left font-medium"
                     >
                       <span>{newCategory}</span>
-                      <span className="text-slate-400 text-[8px]">▼</span>
+                      <span className="text-muted-foreground text-[8px]">▼</span>
                     </button>
                     {showCatDropdown && (
                       <>
-                        <div className="fixed inset-0 z-10" onClick={() => setShowCatDropdown(false)} />
-                        <div className="absolute left-0 right-0 mt-1 bg-card dark:bg-slate-900 border border-border dark:border-slate-800 rounded-xl shadow-lg z-25 py-1">
+                        <button type="button" aria-label="Fechar" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setShowCatDropdown(false)} />
+                        <div className="absolute left-0 right-0 mt-1 bg-card border border-border rounded-xl shadow-lg z-25 py-1">
                           {["B", "A", "C", "D"].map((cat) => (
                             <button
                               key={cat}
@@ -753,8 +753,8 @@ export default function InstructorProfile() {
                                 setNewCategory(cat);
                                 setShowCatDropdown(false);
                               }}
-                              className={`w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-slate-800 text-foreground dark:text-slate-200 cursor-pointer font-bold ${
-                                newCategory === cat ? "bg-muted dark:bg-slate-800" : ""
+                              className={`w-full text-left px-3 py-2 text-xs hover:bg-muted dark:hover:bg-card text-foreground dark:text-foreground cursor-pointer font-bold ${
+                                newCategory === cat ? "bg-muted dark:bg-card" : ""
                               }`}
                             >
                               Cat. {cat}
@@ -768,7 +768,7 @@ export default function InstructorProfile() {
 
                 {/* Placa */}
                 <div>
-                  <Label htmlFor="editPlate" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Placa</Label>
+                  <Label htmlFor="editPlate" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Placa</Label>
                   <Input
                     type="text"
                     id="editPlate"
@@ -781,7 +781,7 @@ export default function InstructorProfile() {
 
                 {/* Cor */}
                 <div>
-                  <Label htmlFor="editColor" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Cor</Label>
+                  <Label htmlFor="editColor" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Cor</Label>
                   <Input
                     type="text"
                     id="editColor"
@@ -795,15 +795,15 @@ export default function InstructorProfile() {
 
               {/* Transmission Type Selector */}
               <div>
-                <Label className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1.5">Câmbio / Transmissão</Label>
+                <Label className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1.5">Câmbio / Transmissão</Label>
                 <div className="flex items-center gap-2 mt-1">
                   <button
                     type="button"
                     onClick={() => setNewAutomatic(false)}
                     className={`px-4 py-1.5 rounded-xl border text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
                       !newAutomatic
-                        ? "bg-slate-900 border-slate-900 text-white dark:bg-card dark:border-white dark:text-foreground shadow-sm"
-                        : "bg-card dark:bg-slate-950 border-border dark:border-slate-800 text-muted-foreground dark:text-slate-400"
+                        ? "bg-slate-900 border-border text-foreground dark:bg-card dark:border-white shadow-sm"
+                        : "bg-card border-border text-muted-foreground"
                     }`}
                   >
                     Manual
@@ -813,8 +813,8 @@ export default function InstructorProfile() {
                     onClick={() => setNewAutomatic(true)}
                     className={`px-4 py-1.5 rounded-xl border text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
                       newAutomatic
-                        ? "bg-slate-900 border-slate-900 text-white dark:bg-card dark:border-white dark:text-foreground shadow-sm"
-                        : "bg-card dark:bg-slate-950 border-border dark:border-slate-800 text-muted-foreground dark:text-slate-400"
+                        ? "bg-slate-900 border-border text-foreground dark:bg-card dark:border-white shadow-sm"
+                        : "bg-card border-border text-muted-foreground"
                     }`}
                   >
                     Automático
@@ -826,7 +826,7 @@ export default function InstructorProfile() {
               <button
                 type="submit"
                 disabled={isAdding}
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-white dark:text-foreground font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-foreground font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
               >
                 {isAdding ? "Salvando..." : "Salvar Alterações"}
               </button>

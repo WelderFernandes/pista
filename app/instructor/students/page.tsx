@@ -72,8 +72,8 @@ export default function InstructorStudents() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-black tracking-tight text-foreground dark:text-white">Lista de Alunos</h2>
-          <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mt-0.5">Gerencie o progresso e dados de contato dos seus alunos</p>
+          <h2 className="text-2xl font-black tracking-tight text-foreground">Lista de Alunos</h2>
+          <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mt-0.5">Gerencie o progresso e dados de contato dos seus alunos</p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
@@ -88,7 +88,7 @@ export default function InstructorStudents() {
 
       {/* Search Input */}
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
@@ -98,14 +98,14 @@ export default function InstructorStudents() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar aluno por nome..."
-          className="w-full pl-10 pr-4 py-3 bg-card/80 dark:bg-slate-900/80 backdrop-blur-md rounded-xl border border-border/40 dark:border-slate-800/60 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 transition-colors shadow-xs"
+          className="w-full pl-10 pr-4 py-3 bg-card/80 backdrop-blur-md rounded-xl border border-border/40 dark:border-border/60 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 transition-colors shadow-xs"
         />
       </div>
 
       {/* Students List */}
       <section className="flex flex-col gap-4">
         {filteredStudents.length === 0 ? (
-          <div className="text-center py-10 bg-card/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+          <div className="text-center py-10 bg-card/80 dark:bg-card/80 backdrop-blur-md rounded-2xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
             <EmptyState title="Nenhum aluno encontrado para sua busca." />
           </div>
         ) : (
@@ -113,41 +113,41 @@ export default function InstructorStudents() {
             <Link
               key={student.id}
               href={`/instructor/students/${student.id}`}
-              className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] hover:border-blue-200 dark:hover:border-blue-900 hover:scale-[1.005] active:scale-[0.995] transition-all duration-200 flex items-center justify-between gap-4 group"
+              className="bg-card/80 dark:bg-card/80 backdrop-blur-md p-4 rounded-xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] hover:border-blue-200 dark:hover:border-blue-900 hover:scale-[1.005] active:scale-[0.995] transition-all duration-200 flex items-center justify-between gap-4 group"
             >
               <div className="flex items-center gap-3">
                 <img
                   alt={student.name}
-                  className="w-10 h-10 rounded-full object-cover border border-border/50 dark:border-slate-800"
+                  className="w-10 h-10 rounded-full object-cover border border-border/50 dark:border-border"
                   src={student.photoUrl}
                 />
                 <div>
-                  <h4 className="font-bold text-foreground dark:text-slate-200 text-xs group-hover:text-blue-600 transition-colors">
+                  <h4 className="font-bold text-foreground text-xs group-hover:text-blue-600 transition-colors">
                     {student.name}
                   </h4>
-                  <p className="text-[10px] text-slate-400 dark:text-muted-foreground mt-1 font-semibold">{student.category} • {student.phone}</p>
+                  <p className="text-[10px] text-muted-foreground mt-1 font-semibold">{student.category} • {student.phone}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
                 <div className="text-right hidden sm:block">
-                  <span className="text-[9px] text-slate-400 dark:text-muted-foreground block font-bold uppercase tracking-wider">Progresso prático</span>
+                  <span className="text-[9px] text-muted-foreground block font-bold uppercase tracking-wider">Progresso prático</span>
                   <div className="flex items-center gap-2 mt-1.5">
-                    <div className="w-20 h-1.5 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden">
+                    <div className="w-20 h-1.5 bg-muted dark:bg-card rounded-full overflow-hidden">
                       <div
                         className="h-full bg-blue-600 dark:bg-blue-500 rounded-full transition-all"
                         style={{ width: `${student.progress}%` }}
                       />
                     </div>
-                    <span className="text-[10px] font-black text-foreground dark:text-slate-300">{student.progress}%</span>
+                    <span className="text-[10px] font-black text-foreground dark:text-muted-foreground">{student.progress}%</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[8px] uppercase tracking-wider bg-muted border border-border/40 dark:bg-slate-950/40 dark:border-slate-900 px-2 py-0.5 rounded-full text-muted-foreground dark:text-slate-400 font-bold">
+                  <span className="text-[8px] uppercase tracking-wider bg-muted border border-border/40 dark:bg-card/40 dark:border-border px-2 py-0.5 rounded-full text-muted-foreground font-bold">
                     {student.completedClasses}/{student.totalClasses} Aulas
                   </span>
-                  <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <svg className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
@@ -159,22 +159,22 @@ export default function InstructorStudents() {
 
       {/* Add Student Modal */}
       <Modal open={showAddModal} onOpenChange={(o) => { if (!o) setShowAddModal(false); }} title="Novo aluno">
-          <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
+          <div className="bg-card border border-border/50 dark:border-border rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
             <button
               onClick={() => setShowAddModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-muted-foreground dark:hover:text-slate-200 cursor-pointer p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground cursor-pointer p-1 hover:bg-muted dark:hover:bg-card rounded-full"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <h3 className="text-sm font-black text-foreground dark:text-white uppercase tracking-wider mb-5 pb-3 border-b border-border dark:border-slate-800">
+            <h3 className="text-sm font-black text-foreground uppercase tracking-wider mb-5 pb-3 border-b border-border">
               Adicionar Novo Aluno
             </h3>
 
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
               <div>
-                <Label htmlFor="studentName" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Nome Completo</Label>
+                <Label htmlFor="studentName" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Nome Completo</Label>
                 <div className="mt-1">
                   <Input
                     type="text"
@@ -192,11 +192,11 @@ export default function InstructorStudents() {
               </div>
 
               <div>
-                <Label htmlFor="studentCategory" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Categoria de CNH</Label>
+                <Label htmlFor="studentCategory" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Categoria de CNH</Label>
                 <div className="mt-1">
                   <select
                     id="studentCategory"
-                    className={`w-full rounded-xl border p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 transition-colors duration-200 cursor-pointer font-medium ${errors.category ? "border-red-500 focus:border-red-500" : "border-border dark:border-slate-800 bg-card dark:bg-slate-900 focus:border-blue-600 dark:focus:border-slate-700"}`}
+                    className={`w-full rounded-xl border p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 transition-colors duration-200 cursor-pointer font-medium ${errors.category ? "border-red-500 focus:border-red-500" : "border-border dark:border-border bg-card dark:bg-card focus:border-blue-600 dark:focus:border-border"}`}
                     {...register("category")}
                   >
                     <option value="B (Carro)">B (Carro)</option>
@@ -213,7 +213,7 @@ export default function InstructorStudents() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label htmlFor="studentPhone" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Telefone</Label>
+                  <Label htmlFor="studentPhone" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Telefone</Label>
                   <div className="mt-1">
                     <Input
                       type="tel"
@@ -230,7 +230,7 @@ export default function InstructorStudents() {
                   )}
                 </div>
                 <div>
-                  <Label htmlFor="studentMeetingPoint" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Ponto de Encontro</Label>
+                  <Label htmlFor="studentMeetingPoint" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">Ponto de Encontro</Label>
                   <div className="mt-1">
                     <Input
                       type="text"
@@ -249,7 +249,7 @@ export default function InstructorStudents() {
               </div>
 
               <div>
-                <Label htmlFor="studentEmail" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">E-mail</Label>
+                <Label htmlFor="studentEmail" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground block mb-1">E-mail</Label>
                 <div className="mt-1">
                   <Input
                     type="email"
@@ -269,7 +269,7 @@ export default function InstructorStudents() {
               <Button
                 type="submit"
                 disabled={addStudentMutation.isPending}
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-white dark:text-foreground font-bold text-xs h-10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-foreground font-bold text-xs h-10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-2 rounded-xl uppercase tracking-wider text-[10px]"
               >
                 {addStudentMutation.isPending ? "Cadastrando..." : "Cadastrar Aluno"}
               </Button>
