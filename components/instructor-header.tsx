@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Sun, Moon, User as UserIcon } from "@phosphor-icons/react";
 import { authClient } from "@/lib/auth-client";
-import { getCurrentUser } from "@/lib/user";
-import { User } from "@/generated";
+import { getCurrentUser, type CurrentUser } from "@/lib/user";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,12 +30,12 @@ export function InstructorHeader({ isCollapsed, toggleCollapse }: InstructorHead
   const { data: session } = authClient.useSession();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<CurrentUser | null>(null);
 
   useEffect(() => {
     setMounted(true);
     if (session?.user.id) {
-      getCurrentUser({ id: session.user.id }).then((u) => {
+      getCurrentUser().then((u) => {
         setUser(u);
       });
     }

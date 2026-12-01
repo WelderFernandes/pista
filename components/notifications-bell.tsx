@@ -21,7 +21,7 @@ const appearance = {
 };
 
 interface NotificationsBellProps {
-    user: User | null;
+    user: Pick<User, "id" | "email"> | null;
     session: any;
     subscriberId?: string;
     sdjghfsdf?: string;
