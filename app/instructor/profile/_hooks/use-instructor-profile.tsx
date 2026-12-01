@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import { useApp } from "@/lib/context";
 import { getVehicleBrandsAction, getVehicleModelsAction } from "@/app/actions";
 import { authClient } from "@/lib/auth-client";
-import { getCurrentUser } from "@/lib/user";
-import { User } from "@/generated";
+import { getCurrentUser, type CurrentUser } from "@/lib/user";
 
 
 
@@ -123,13 +122,13 @@ export function useInstructorProfile() {
     }
   };
 
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<CurrentUser | null>(null);
 
   const { data: session } = authClient.useSession();
 
   useEffect(() => {
     if (session?.user.id) {
-      getCurrentUser({ id: session.user.id }).then((usr) => {
+      getCurrentUser().then((usr) => {
         setUser(usr);
       });
     }
