@@ -20,6 +20,7 @@ import NotificationsBell from "@/components/notifications-bell";
 
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
+  const { data: activeOrg } = authClient.useActiveOrganization();
   const { students } = useApp();
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
@@ -251,11 +252,11 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
         <div className={`transition-all duration-300 ${isCollapsed ? "p-3" : "p-6"} border-t border-border dark:border-border`}>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm text-white shrink-0">
-              V
+              {activeOrg?.name?.charAt(0).toUpperCase() || "P"}
             </div>
             {!isCollapsed && (
               <div className="transition-all duration-350">
-                <p className="text-xs font-bold text-foreground">Volante Certo</p>
+                <p className="text-xs font-bold text-foreground">{activeOrg?.name || "Pista"}</p>
                 <p className="text-[9px] text-muted-foreground">Portal do Aluno</p>
               </div>
             )}
