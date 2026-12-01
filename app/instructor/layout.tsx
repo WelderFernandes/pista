@@ -130,7 +130,7 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
 
   if (isPending) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-muted dark:bg-slate-950">
+      <div className="flex h-screen w-full items-center justify-center bg-muted dark:bg-card">
         <Spinner size="lg" className="size-10 text-primary" />
       </div>
     );
@@ -138,7 +138,7 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
 
   return (
     <div className={cn(
-      "bg-muted dark:bg-slate-950 text-foreground dark:text-slate-100",
+      "bg-muted dark:bg-card text-foreground",
       "min-h-screen pb-[80px] md:pb-0 flex flex-col font-sans transition-all duration-300",
       isCollapsed ? "md:pl-[68px]" : "md:pl-[240px]"
     )}>
@@ -160,14 +160,14 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center pt-3 pb-safe px-4 bg-card/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-border/50 dark:border-slate-800 shadow-[0_-4px_16px_rgba(0,0,0,0.03)] z-50 transition-colors duration-300">
+      <nav className="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center pt-3 pb-safe px-4 bg-card/90 backdrop-blur-md border-t border-border/50 dark:border-border shadow-[0_-4px_16px_rgba(0,0,0,0.03)] z-50 transition-colors duration-300">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== "/instructor" && pathname.startsWith(item.href));
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center w-16 active:scale-95 transition-transform duration-200 ${isActive ? "text-blue-600 dark:text-blue-500 font-bold" : "text-slate-500 dark:text-slate-400 font-medium"
+              className={`flex flex-col items-center justify-center w-16 active:scale-95 transition-transform duration-200 ${isActive ? "text-blue-600 dark:text-blue-500 font-bold" : "text-muted-foreground font-medium"
                 }`}
             >
               <div className="mb-1">{isActive ? item.activeIcon : item.icon}</div>
