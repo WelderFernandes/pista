@@ -727,21 +727,20 @@ export async function getPendingInvitationsAction() {
  * Obtém os detalhes de um convite a partir de seu ID/token.
  */
 export async function getInvitationDetailsAction(invitationId: string) {
+  // Visitante sem login também vê o convite (para poder entrar ou se cadastrar).
+  // A organização ativa não é exigida: quem recebe o convite ainda não pertence a ela.
   const session = await auth.api.getSession({
     headers: await headers(),
   });
-  if (!session) {
-    throw new Error("Não autenticado.");
-  }
-
-  const memberInfo = await getActiveMember();
-  if (!memberInfo?.activeOrgId) {
-    throw new Error("Sem organização ativa.");
-  }
 
   return await prisma.invitation.findUnique({
-    where: { id: invitationId, organizationId: memberInfo.activeOrgId },
-    include: {
+    where: { id: invitationId },
+    select: {
+      id: true,
+      email: true,
+      role: true,
+      status: true,
+      expiresAt: true,
       organization: {
         select: {
           name: true,
@@ -749,6 +748,13 @@ export async function getInvitationDetailsAction(invitationId: string) {
         },
       },
     },
+  }).then((invitation) => {
+    if (!invitation) return null;
+    // Com login, o convite só é mostrado ao usuário do e-mail convidado.
+    if (session && invitation && session.user.email?.toLowerCase() !== invitation.email.toLowerCase()) {
+      return { ...invitation, emailMismatch: true };
+    }
+    return invitation;
   });
 }
 
@@ -769,6 +775,10 @@ export async function acceptInvitationAction(invitationId: string) {
   });
 
   if (!invitation || invitation.status !== "pending") {
+    throw new Error("Convite inválido ou expirado.");
+  }
+
+  if (invitation.expiresAt.getTime() < Date.now()) {
     throw new Error("Convite inválido ou expirado.");
   }
 

@@ -3,18 +3,50 @@
 import { Spinner } from "@/components/ui/spinner";
 import React, { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import {  useSession } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { getInvitationDetailsAction, acceptInvitationAction } from "@/app/actions";
 import Link from "next/link";
+
+type InvitationDetails = {
+  id: string;
+  email: string;
+  role: string;
+  status: string;
+  expiresAt: Date;
+  emailMismatch?: boolean;
+  organization: { name: string; logo: string | null };
+};
+
+function PageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12 text-foreground">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-sm">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary text-lg font-bold text-primary-foreground">
+            V
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight">Convite de Autoescola</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Você foi convidado para fazer parte da equipe.</p>
+        </div>
+        {children}
+        <div className="mt-8 text-center">
+          <Link href="/" className="text-sm text-muted-foreground hover:underline">
+            Voltar para a página inicial
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function AcceptInvitationContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const invitationId = searchParams.get("id");
 
-  const { data: session } = useSession();
-  const [invitation, setInvitation] = useState<any>(null);
+  const { data: session, isPending: sessionPending } = useSession();
+  const [invitation, setInvitation] = useState<InvitationDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -34,13 +66,15 @@ function AcceptInvitationContent() {
           setError("Este convite não foi encontrado ou já foi cancelado.");
         } else if (data.status !== "pending") {
           setError("Este convite já foi aceito ou expirou.");
+        } else if (new Date(data.expiresAt).getTime() < Date.now()) {
+          setError("Este convite expirou. Peça um novo convite à autoescola.");
         } else {
-          setInvitation(data);
+          setInvitation(data as InvitationDetails);
         }
       })
       .catch((err) => {
         console.error(err);
-        setError("Erro ao carregar os detalhes do convite.");
+        setError("Não foi possível carregar o convite. Tente novamente em instantes.");
       })
       .finally(() => {
         setLoading(false);
@@ -48,7 +82,7 @@ function AcceptInvitationContent() {
   }, [invitationId]);
 
   const handleAccept = async () => {
-    if (!invitationId) return;
+    if (!invitationId || !invitation) return;
     setLoading(true);
     setError("");
 
@@ -57,133 +91,113 @@ function AcceptInvitationContent() {
 
       setSuccess("Convite aceito com sucesso! Redirecionando para o painel...");
       setTimeout(() => {
-        // Redireciona para o portal correspondente
         if (invitation.role === "instructor" || invitation.role === "owner" || invitation.role === "admin") {
           router.push("/instructor");
         } else {
           router.push("/student");
         }
       }, 2000);
-    } catch (err: any) {
-      setError(err.message || "Ocorreu um erro ao tentar aceitar o convite.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Ocorreu um erro ao tentar aceitar o convite.");
       setLoading(false);
     }
   };
 
-  if (loading && !invitation) {
+  if ((loading || sessionPending) && !invitation && !error) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-slate-950 text-white">
-        <div className="flex flex-col items-center gap-3">
-          <Spinner size="lg" className="size-12 text-orange-500" />
-          <p className="text-sm font-semibold text-slate-400">Verificando convite...</p>
+      <PageShell>
+        <div className="flex flex-col items-center gap-3 py-6">
+          <Spinner size="lg" className="text-primary" />
+          <p className="text-sm font-medium text-muted-foreground">Verificando convite...</p>
         </div>
-      </div>
+      </PageShell>
     );
   }
 
+  const emailMatches =
+    !!session && !!invitation && !invitation.emailMismatch &&
+    session.user.email?.toLowerCase() === invitation.email.toLowerCase();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12 text-white">
-      <div className="absolute inset-0 bg-linear-to-tr from-orange-600/10 to-blue-600/10 opacity-30 pointer-events-none" />
-      
-      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl relative z-10">
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-12 h-12 rounded-xl bg-linear-to-tr from-orange-600 to-orange-500 flex items-center justify-center font-bold text-lg shadow-lg shadow-orange-500/20 text-white mb-4">
-            V
-          </div>
-          <h2 className="text-2xl font-extrabold tracking-tight">Convite de Autoescola</h2>
-          <p className="text-xs text-slate-400 mt-1">Você foi convidado para fazer parte da equipe!</p>
+    <PageShell>
+      {error && (
+        <div role="alert" className="mb-6 rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-center text-sm font-semibold text-destructive">
+          {error}
         </div>
+      )}
 
-        {error && (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs p-4 rounded-xl mb-6 font-semibold text-center">
-            {error}
-          </div>
-        )}
+      {success && (
+        <div role="status" className="mb-6 rounded-xl border border-success/30 bg-success/10 p-4 text-center text-sm font-semibold text-foreground">
+          {success}
+        </div>
+      )}
 
-        {success && (
-          <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs p-4 rounded-xl mb-6 font-semibold text-center">
-            {success}
-          </div>
-        )}
-
-        {invitation && !success && (
-          <div className="flex flex-col gap-6">
-            <div className="bg-slate-800/50 border border-slate-800 rounded-xl p-4 flex flex-col gap-3 text-sm">
-              <div className="flex justify-between">
-                <span className="text-slate-400 font-medium">Organização:</span>
-                <span className="font-bold text-white">{invitation.organization.name}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400 font-medium">Sua Role:</span>
-                <span className="font-bold text-orange-400 uppercase text-xs tracking-wider">{invitation.role}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400 font-medium">Destinatário:</span>
-                <span className="font-semibold text-white">{invitation.email}</span>
-              </div>
+      {invitation && !success && (
+        <div className="flex flex-col gap-6">
+          <dl className="flex flex-col gap-3 rounded-xl border border-border bg-muted p-4 text-sm">
+            <div className="flex justify-between gap-4">
+              <dt className="font-medium text-muted-foreground">Organização</dt>
+              <dd className="font-bold">{invitation.organization.name}</dd>
             </div>
+            <div className="flex justify-between gap-4">
+              <dt className="font-medium text-muted-foreground">Sua função</dt>
+              <dd className="text-xs font-bold tracking-wider text-primary uppercase">{invitation.role}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="font-medium text-muted-foreground">Destinatário</dt>
+              <dd className="font-semibold break-all">{invitation.email}</dd>
+            </div>
+          </dl>
 
-            {session ? (
-              // Usuário Logado
-              session.user.email.toLowerCase() !== invitation.email.toLowerCase() ? (
-                <div className="flex flex-col gap-3 text-center">
-                  <p className="text-xs text-amber-400 font-medium">
-                    Atenção: Você está logado como <span className="underline">{session.user.email}</span>, mas o convite foi enviado para <span className="underline">{invitation.email}</span>.
-                  </p>
-                  <Button
-                    onClick={handleAccept}
-                    disabled={loading}
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold p-3 rounded-xl cursor-pointer"
-                  >
-                    Aceitar mesmo assim
-                  </Button>
-                </div>
-              ) : (
-                <Button
-                  onClick={handleAccept}
-                  disabled={loading}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold p-3 rounded-xl cursor-pointer"
-                >
-                  Confirmar e Aceitar Convite
-                </Button>
-              )
-            ) : (
-              // Usuário Não Logado
-              <div className="flex flex-col gap-3">
-                <p className="text-xs text-slate-400 text-center">
-                  Você precisa estar logado para aceitar este convite. Se ainda não possui conta, cadastre-se com o e-mail convidado.
+          {session ? (
+            invitation.emailMismatch || !emailMatches ? (
+              <div className="flex flex-col gap-3 text-center">
+                <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm font-medium text-foreground">
+                  Você está logado como <span className="underline">{session.user.email}</span>, mas este convite foi enviado para <span className="underline">{invitation.email}</span>. Saia e entre com o e-mail convidado para aceitar.
                 </p>
                 <Link
-                  href={`/login?profile=instructor&email=${encodeURIComponent(invitation.email)}`}
-                  className="w-full text-center bg-orange-600 hover:bg-orange-700 text-white font-bold p-3 rounded-xl text-sm transition-colors cursor-pointer"
+                  href="/login"
+                  className="w-full rounded-xl bg-primary p-3 text-center text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
                 >
-                  Cadastrar ou Entrar para Aceitar
+                  Entrar com outro e-mail
                 </Link>
               </div>
-            )}
-          </div>
-        )}
-
-        <div className="mt-8 text-center">
-          <Link href="/" className="text-xs text-muted-foreground hover:underline">
-            Voltar para a página inicial
-          </Link>
+            ) : (
+              <Button onClick={handleAccept} disabled={loading} className="w-full p-3 font-bold">
+                {loading ? "Aceitando..." : "Confirmar e aceitar convite"}
+              </Button>
+            )
+          ) : (
+            <div className="flex flex-col gap-3">
+              <p className="text-center text-sm text-muted-foreground">
+                Você precisa estar logado para aceitar este convite. Se ainda não possui conta, cadastre-se com o e-mail convidado.
+              </p>
+              <Link
+                href={`/login?profile=instructor&email=${encodeURIComponent(invitation.email)}`}
+                className="w-full rounded-xl bg-primary p-3 text-center text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Cadastrar ou entrar para aceitar
+              </Link>
+            </div>
+          )}
         </div>
-      </div>
-    </div>
+      )}
+    </PageShell>
   );
 }
 
 export default function AcceptInvitationPage() {
   return (
-    <Suspense fallback={
-      <div className="flex h-screen w-full items-center justify-center bg-slate-950 text-white">
-        <div className="flex flex-col items-center gap-3">
-          <Spinner size="lg" className="size-12 text-orange-500" />
-          <p className="text-sm font-semibold text-slate-400">Carregando convite...</p>
-        </div>
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <PageShell>
+          <div className="flex flex-col items-center gap-3 py-6">
+            <Spinner size="lg" className="text-primary" />
+            <p className="text-sm font-medium text-muted-foreground">Carregando convite...</p>
+          </div>
+        </PageShell>
+      }
+    >
       <AcceptInvitationContent />
     </Suspense>
   );
