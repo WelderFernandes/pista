@@ -36,8 +36,7 @@ export default function NotificationsBell({ user, session, subscriberId, sdjghfs
     useEffect(() => {
         async function fetchSubscriber() {
             if (user?.email) {
-                const data = await getSubscriberByEmail(user.email);
-                console.log("🚀 ~ fetchSubscriber ~ data:", data)
+                await getSubscriberByEmail(user.email);
             }
         }
         fetchSubscriber();
