@@ -115,7 +115,7 @@ export function RatingModal({ classSessionId, studentName, classType, onClose }:
                   "p-2 rounded-lg transition-colors",
                   rating !== null && star <= rating
                     ? "text-amber-500 bg-amber-100 dark:bg-amber-900/20"
-                    : "text-slate-300 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800",
+                    : "text-muted-foreground hover:text-amber-400 hover:bg-muted dark:hover:bg-card",
                 )}
               >
                 <Star className="w-6 h-6 fill-none" />
@@ -123,12 +123,12 @@ export function RatingModal({ classSessionId, studentName, classType, onClose }:
             ))}
           </div>
           {rating && (
-            <p className="text-sm font-bold text-center text-muted-foreground dark:text-slate-300">
+            <p className="text-sm font-bold text-center text-muted-foreground">
               Você avaliou com {rating} estrela{rating > 1 ? "s" : ""}
             </p>
           )}
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-400">
+            <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Comentário (opcional)
             </label>
             <textarea
@@ -136,7 +136,7 @@ export function RatingModal({ classSessionId, studentName, classType, onClose }:
               onChange={(e) => setComment(e.target.value)}
               rows={3}
               placeholder="Deixe seu feedback sobre a aula..."
-              className="w-full rounded-lg border border-border dark:border-slate-700 bg-muted dark:bg-slate-900 p-3 text-sm text-foreground dark:text-white focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:border-transparent transition-colors"
+              className="w-full rounded-lg border border-border bg-muted dark:bg-card p-3 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:border-transparent transition-colors"
             ></textarea>
           </div>
           {error && (

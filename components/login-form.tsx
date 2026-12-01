@@ -255,7 +255,7 @@ export function LoginForm() {
                 <div>
                   <Label htmlFor="name">Nome completo</Label>
                   <div className="mt-1">
-                    <InputGroup className={`rounded-xl border bg-muted dark:bg-background p-1 h-11 transition-colors ${errors.name ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
+                    <InputGroup className={`rounded-xl border bg-muted dark:bg-card p-1 h-11 transition-colors ${errors.name ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
                       <InputGroupAddon align="inline-start">
                         <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -280,7 +280,7 @@ export function LoginForm() {
                   <div>
                     <Label htmlFor="orgName">Nome que você quer que seus alunos vejam!</Label>
                     <div className="mt-1">
-                      <InputGroup className={`rounded-xl border bg-muted dark:bg-background p-1 h-11 transition-colors ${errors.orgName ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
+                      <InputGroup className={`rounded-xl border bg-muted dark:bg-card p-1 h-11 transition-colors ${errors.orgName ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
                         <InputGroupAddon align="inline-start">
                           <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -309,7 +309,7 @@ export function LoginForm() {
                 {profile === "instructor" ? "E-mail institucional" : "E-mail de acesso"}
               </Label>
               <div className="mt-1">
-                <InputGroup className={`rounded-xl border bg-muted dark:bg-background p-1 h-11 transition-colors ${errors.email ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
+                <InputGroup className={`rounded-xl border bg-muted dark:bg-card p-1 h-11 transition-colors ${errors.email ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
                   <InputGroupAddon align="inline-start">
                     <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -333,7 +333,7 @@ export function LoginForm() {
             <div>
               <Label htmlFor="password">Senha de acesso</Label>
               <div className="mt-1">
-                <InputGroup className={`rounded-xl border bg-muted dark:bg-background p-1 h-11 transition-colors ${errors.password ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
+                <InputGroup className={`rounded-xl border bg-muted dark:bg-card p-1 h-11 transition-colors ${errors.password ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
                   <InputGroupAddon align="inline-start">
                     <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -367,7 +367,7 @@ export function LoginForm() {
               <div>
                 <Label htmlFor="confirmPassword">Confirmação de senha</Label>
                 <div className="mt-1">
-                  <InputGroup className={`rounded-xl border bg-muted dark:bg-background p-1 h-11 transition-colors ${errors.confirmPassword ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
+                  <InputGroup className={`rounded-xl border bg-muted dark:bg-card p-1 h-11 transition-colors ${errors.confirmPassword ? 'border-red-500 focus-within:border-red-500' : 'border-border dark:border-border focus-within:border-blue-600'}`}>
                     <InputGroupAddon align="inline-start">
                       <svg className="w-4 h-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />

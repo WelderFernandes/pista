@@ -77,7 +77,7 @@ export default function TeamPage() {
       case "member":
         return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/10 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">Membro</span>;
       default:
-        return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-slate-500/10 text-muted-foreground dark:bg-slate-950/30 dark:text-slate-400 border border-slate-500/20 uppercase tracking-wider">{role}</span>;
+        return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-slate-500/10 text-muted-foreground dark:bg-card/30 border border-border/20 uppercase tracking-wider">{role}</span>;
     }
   };
 
@@ -85,39 +85,39 @@ export default function TeamPage() {
     <div className="flex flex-col gap-6 pb-12 animate-fade-in-up">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-black tracking-tight text-foreground dark:text-white">Instrutores & Equipe</h2>
-        <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mt-0.5">Gerencie os instrutores ativos da sua autoescola e envie novos convites</p>
+        <h2 className="text-2xl font-black tracking-tight text-foreground">Instrutores & Equipe</h2>
+        <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider mt-0.5">Gerencie os instrutores ativos da sua autoescola e envie novos convites</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left column: Invite Form & Pending Invites */}
         <div className="lg:col-span-1 flex flex-col gap-6">
           {/* Send Invitation Card */}
-          <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-4">
-            <h3 className="text-xs font-black text-foreground dark:text-white uppercase tracking-wider text-[9px]">Convidar Membro</h3>
-            <p className="text-[10px] text-slate-400 dark:text-muted-foreground font-medium">O convidado receberá o link para se cadastrar e ingressar automaticamente na sua autoescola com o papel escolhido.</p>
+          <section className="bg-card/80 dark:bg-card/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-4">
+            <h3 className="text-xs font-black text-foreground uppercase tracking-wider text-[9px]">Convidar Membro</h3>
+            <p className="text-[10px] text-muted-foreground font-medium">O convidado receberá o link para se cadastrar e ingressar automaticamente na sua autoescola com o papel escolhido.</p>
             
             <form onSubmit={handleInvite} className="flex flex-col gap-4">
               <div>
-                <Label htmlFor="invite-email" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-400 mb-1.5 block">E-mail de Acesso</Label>
+                <Label htmlFor="invite-email" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mb-1.5 block">E-mail de Acesso</Label>
                 <input
                   type="email"
                   id="invite-email"
                   placeholder="exemplo@email.com"
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
-                  className="w-full text-xs p-3 rounded-xl border border-border/40 dark:border-slate-800 bg-card dark:bg-slate-950 focus:outline-hidden focus:border-blue-600 transition-colors text-foreground dark:text-white shadow-xs"
+                  className="w-full text-xs p-3 rounded-xl border border-border/40 dark:border-border bg-card focus:outline-hidden focus:border-blue-600 transition-colors text-foreground shadow-xs"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="invite-role" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-400 mb-1.5 block">Papel (Função)</Label>
+                <Label htmlFor="invite-role" className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mb-1.5 block">Papel (Função)</Label>
                 <select
                   id="invite-role"
                   value={roleInput}
                   onChange={(e) => setRoleInput(e.target.value)}
-                  className="w-full text-xs p-3 rounded-xl border border-border/40 dark:border-slate-800 bg-card dark:bg-slate-950 focus:outline-hidden focus:border-blue-600 transition-colors text-foreground dark:text-white shadow-xs"
+                  className="w-full text-xs p-3 rounded-xl border border-border/40 dark:border-border bg-card focus:outline-hidden focus:border-blue-600 transition-colors text-foreground shadow-xs"
                 >
                   <option value="instructor">Instrutor</option>
                   <option value="admin">Admin</option>
@@ -142,8 +142,8 @@ export default function TeamPage() {
           </section>
 
           {/* Pending Invitations Card */}
-          <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-4">
-            <h3 className="text-xs font-black text-foreground dark:text-white uppercase tracking-wider text-[9px]">Convites Pendentes</h3>
+          <section className="bg-card/80 dark:bg-card/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-4">
+            <h3 className="text-xs font-black text-foreground uppercase tracking-wider text-[9px]">Convites Pendentes</h3>
             
             {invitesLoading ? (
               <div className="flex justify-center p-4">
@@ -154,10 +154,10 @@ export default function TeamPage() {
             ) : (
               <div className="flex flex-col gap-3 max-h-[250px] overflow-y-auto pr-1">
                 {invitations.map((invite: any) => (
-                  <div key={invite.id} className="flex flex-col gap-1.5 p-3.5 rounded-xl bg-card dark:bg-slate-950 border border-border/40 dark:border-slate-900">
-                    <span className="text-xs font-bold text-foreground dark:text-slate-200 truncate">{invite.email}</span>
+                  <div key={invite.id} className="flex flex-col gap-1.5 p-3.5 rounded-xl bg-card border border-border/40 dark:border-border">
+                    <span className="text-xs font-bold text-foreground truncate">{invite.email}</span>
                     <div className="flex justify-between items-center mt-1 text-[9px] font-semibold">
-                      <span className="text-slate-400 dark:text-muted-foreground">Cargo: {invite.role}</span>
+                      <span className="text-muted-foreground">Cargo: {invite.role}</span>
                       <span className="px-1.5 py-0.5 rounded bg-yellow-500/10 text-yellow-600 font-bold border border-yellow-500/20 uppercase tracking-wider text-[8px]">Pendente</span>
                     </div>
                     <button
@@ -178,9 +178,9 @@ export default function TeamPage() {
 
         {/* Right column: Active Members list */}
         <div className="lg:col-span-2 flex flex-col gap-6">
-          <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-4">
+          <section className="bg-card/80 dark:bg-card/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-border/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-4">
             <div className="flex justify-between items-center">
-              <h3 className="text-xs font-black text-foreground dark:text-white uppercase tracking-wider text-[9px]">Membros Ativos ({members.length})</h3>
+              <h3 className="text-xs font-black text-foreground uppercase tracking-wider text-[9px]">Membros Ativos ({members.length})</h3>
             </div>
 
             {membersLoading ? (
@@ -194,17 +194,17 @@ export default function TeamPage() {
                 {members.map((member: any) => (
                   <div
                     key={member.id}
-                    className="flex items-center justify-between p-4 rounded-xl border border-border/40 dark:border-slate-900 bg-card dark:bg-slate-950 hover:border-slate-300 dark:hover:border-slate-800 transition-colors shadow-xs"
+                    className="flex items-center justify-between p-4 rounded-xl border border-border/40 dark:border-border bg-card hover:border-border dark:hover:border-border transition-colors shadow-xs"
                   >
                     <div className="flex items-center gap-3">
                       <img
                         src={member.user.image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&q=80"}
                         alt={member.user.name}
-                        className="w-10 h-10 rounded-full object-cover border border-border/50 dark:border-slate-800 shadow-xs"
+                        className="w-10 h-10 rounded-full object-cover border border-border/50 dark:border-border shadow-xs"
                       />
                       <div className="flex flex-col">
-                        <span className="text-xs font-bold text-foreground dark:text-slate-100">{member.user.name}</span>
-                        <span className="text-[10px] text-slate-400 dark:text-muted-foreground font-medium">{member.user.email}</span>
+                        <span className="text-xs font-bold text-foreground">{member.user.name}</span>
+                        <span className="text-[10px] text-muted-foreground font-medium">{member.user.email}</span>
                       </div>
                     </div>
 

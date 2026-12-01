@@ -33,17 +33,17 @@ export default function StudentProgress() {
       <section className="bg-card p-6 rounded-2xl border border-border shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-bold text-foreground">Total de Horas Práticas</h3>
-          <p className="text-xs text-slate-400 mt-0.5">Mínimo obrigatório pelo Detran: 20 Aulas</p>
+          <p className="text-xs text-muted-foreground mt-0.5">Mínimo obrigatório pelo Detran: 20 Aulas</p>
         </div>
         <div className="flex items-baseline gap-1">
           <span className="text-4xl font-extrabold text-blue-600">{student.completedClasses}</span>
-          <span className="text-slate-400 text-xs font-semibold">/ {student.totalClasses} Aulas Concluídas</span>
+          <span className="text-muted-foreground text-xs font-semibold">/ {student.totalClasses} Aulas Concluídas</span>
         </div>
       </section>
 
       {/* Requirements Checklist */}
       <section className="bg-card p-6 rounded-2xl border border-border shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-        <h3 className="text-sm font-bold text-foreground border-b border-slate-50 pb-3 mb-4">Competências Avaliadas</h3>
+        <h3 className="text-sm font-bold text-foreground border-b border-border pb-3 mb-4">Competências Avaliadas</h3>
         
         <div className="flex flex-col gap-4">
           {requirements.map((req) => (
