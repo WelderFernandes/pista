@@ -3,7 +3,6 @@
 import { Modal } from "@/components/patterns/modal";
 import { useState, useRef, useEffect } from "react";
 import { useApp } from "@/lib/context";
-import { ClassSession } from "@/lib/store";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -367,14 +366,14 @@ export default function InstructorAgenda() {
                   <div key={slot} className="flex gap-3.5 items-center opacity-50 select-none">
                     <div className="w-14 text-right flex flex-col gap-0.5">
                       <span className="text-xs font-bold text-slate-400">{slot}</span>
-                      <span className="text-[8px] text-slate-350 font-bold uppercase tracking-wider">Fechado</span>
+                      <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider">Fechado</span>
                     </div>
                     <div className="w-px h-10 bg-slate-100 dark:bg-slate-900 relative">
                       <div className="absolute top-4 -left-1 w-2.5 h-2.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-white dark:border-slate-950" />
                     </div>
                     <div className="flex-1 py-2.5 px-4 bg-muted/50 dark:bg-slate-900/20 rounded-xl text-left text-[10px] text-slate-400 font-semibold flex items-center justify-between border border-border/40">
                       <span>Fora do Expediente ({workStart} - {workEnd})</span>
-                      <svg className="w-4 h-4 text-slate-450" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <svg className="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                       </svg>
                     </div>
@@ -386,15 +385,15 @@ export default function InstructorAgenda() {
                 return (
                   <div key={slot} className="flex gap-3.5 items-center select-none">
                     <div className="w-14 text-right flex flex-col gap-0.5">
-                      <span className="text-xs font-bold text-slate-450">{slot}</span>
-                      <span className="text-[8px] text-slate-355 font-bold uppercase tracking-wider">Almoço</span>
+                      <span className="text-xs font-bold text-slate-500">{slot}</span>
+                      <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider">Almoço</span>
                     </div>
                     <div className="w-px h-10 bg-blue-100 dark:bg-blue-900/60 relative">
                       <div className="absolute top-4 -left-1 w-2.5 h-2.5 rounded-full bg-blue-200 dark:bg-blue-900 border border-white dark:border-slate-950" />
                     </div>
-                    <div className="flex-1 py-2.5 px-4 bg-blue-50/20 dark:bg-blue-950/10 border border-dashed border-blue-100/60 dark:border-blue-900/40 rounded-xl text-left text-[10px] text-blue-750 dark:text-blue-400 font-bold flex items-center justify-between">
+                    <div className="flex-1 py-2.5 px-4 bg-blue-50/20 dark:bg-blue-950/10 border border-dashed border-blue-100/60 dark:border-blue-900/40 rounded-xl text-left text-[10px] text-blue-800 dark:text-blue-400 font-bold flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <svg className="w-3.5 h-3.5 text-blue-600 dark:text-blue-550" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <svg className="w-3.5 h-3.5 text-blue-600 dark:text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707.707M12 5a7 7 0 100 14 7 7 0 000-14z" />
                         </svg>
                         Intervalo ({lunchStart} - {lunchEnd})
@@ -465,7 +464,7 @@ export default function InstructorAgenda() {
                     id="selectedStudent"
                     value={selectedStudent}
                     onChange={(e) => setSelectedStudent(e.target.value)}
-                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
+                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
                   >
                     {students.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -483,7 +482,7 @@ export default function InstructorAgenda() {
                     id="classType"
                     value={classType}
                     onChange={(e) => setClassType(e.target.value)}
-                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
+                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
                   >
                     <option value="Aula de Baliza">Aula de Baliza</option>
                     <option value="Prática de Direção">Prática de Direção</option>
@@ -549,7 +548,7 @@ export default function InstructorAgenda() {
                   <span className="bg-blue-50/80 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400 border border-blue-100/50 text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
                     Aula 14 de 20
                   </span>
-                  <span className="text-[9px] text-slate-450 dark:text-muted-foreground font-bold uppercase">Cat. B</span>
+                  <span className="text-[9px] text-slate-500 dark:text-muted-foreground font-bold uppercase">Cat. B</span>
                 </div>
               </div>
             </div>
@@ -666,7 +665,7 @@ export default function InstructorAgenda() {
                       cancelClass(selectedClass.id);
                       setSelectedClassId(null);
                     }}
-                    className="font-bold text-xs text-red-655 hover:text-red-755 py-2 px-4 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer"
+                    className="font-bold text-xs text-red-700 hover:text-red-800 py-2 px-4 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer"
                   >
                     Cancelar Aula
                   </button>

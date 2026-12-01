@@ -5,7 +5,6 @@ import React, { useState, useEffect } from "react";
 import { useApp } from "@/lib/context";
 import { centsToBRL, brlToCents } from "@/lib/utils";
 import { getVehicleBrandsAction, getVehicleModelsAction } from "@/app/actions";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,11 +19,9 @@ import {
   Buildings,
   MapTrifold,
   Clock,
-  CalendarBlank,
   Info,
 } from "@phosphor-icons/react";
 import { useCep } from "@/lib/hooks/useCep";
-import { popularBrands, popularModelsByBrand } from "@/lib/autocomplete-data";
 
 const WEEKDAYS = [
   { value: 0, label: "Dom", fullName: "Domingo" },
@@ -328,7 +325,7 @@ export default function InstructorSettingsPage() {
     <div className="flex flex-col gap-6 animate-fade-in-up relative pb-16">
       {/* Toast Notification */}
       {showToast && (
-        <div className="fixed bottom-24 right-6 z-50 bg-slate-905/90 dark:bg-slate-950/90 backdrop-blur-md text-white text-[10px] uppercase font-bold tracking-wider px-4 py-3 rounded-xl shadow-xl border border-slate-800/80 flex items-center gap-2 animate-bounce">
+        <div className="fixed bottom-24 right-6 z-50 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md text-white text-[10px] uppercase font-bold tracking-wider px-4 py-3 rounded-xl shadow-xl border border-slate-800/80 flex items-center gap-2 animate-bounce">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping" />
           {toastMessage}
         </div>
@@ -371,7 +368,7 @@ export default function InstructorSettingsPage() {
         <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Public Profile Search Settings Card */}
           <div className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
-            <h3 className="text-xs font-black text-slate-855 dark:text-white uppercase tracking-wider text-[9px] mb-2 flex items-center gap-1.5">
+            <h3 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider text-[9px] mb-2 flex items-center gap-1.5">
               <svg
                 className="w-4.5 h-4.5 text-blue-600 dark:text-blue-500"
                 fill="none"
@@ -619,7 +616,7 @@ export default function InstructorSettingsPage() {
                         className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition-all ${
                           isSelected
                             ? "bg-blue-600 border-blue-600 text-white shadow-sm"
-                            : "bg-muted border-slate-150 text-muted-foreground hover:bg-slate-100"
+                            : "bg-muted border-slate-200 text-muted-foreground hover:bg-slate-100"
                         }`}
                       >
                         {cat.label}
@@ -653,7 +650,7 @@ export default function InstructorSettingsPage() {
 
           {/* Days of Work Card */}
           <div className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
-            <h3 className="text-xs font-black text-slate-855 dark:text-white uppercase tracking-wider text-[9px] mb-2 flex items-center gap-1.5">
+            <h3 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider text-[9px] mb-2 flex items-center gap-1.5">
               <svg
                 className="w-4.5 h-4.5 text-blue-600 dark:text-blue-500"
                 fill="none"
@@ -696,7 +693,7 @@ export default function InstructorSettingsPage() {
 
           {/* Work Hours & Lunch Breaks Card */}
           <div className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
-            <h3 className="text-xs font-black text-slate-855 dark:text-white uppercase tracking-wider text-[9px] mb-4 flex items-center gap-1.5">
+            <h3 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider text-[9px] mb-4 flex items-center gap-1.5">
               <svg
                 className="w-4.5 h-4.5 text-blue-600 dark:text-blue-500"
                 fill="none"
@@ -802,7 +799,7 @@ export default function InstructorSettingsPage() {
               <span className="text-xs font-bold text-muted-foreground">
                 Resumo da Jornada Diária
               </span>
-              <div className="flex justify-between text-[11px] text-muted-foreground dark:text-slate-400 bg-blue-50/40 dark:bg-blue-950/20 p-3.5 rounded-xl border border-blue-150/40 dark:border-blue-900/40 font-semibold">
+              <div className="flex justify-between text-[11px] text-muted-foreground dark:text-slate-400 bg-blue-50/40 dark:bg-blue-950/20 p-3.5 rounded-xl border border-blue-200/40 dark:border-blue-900/40 font-semibold">
                 <span>
                   Horas de Atendimento:{" "}
                   <strong className="text-foreground">
@@ -824,7 +821,7 @@ export default function InstructorSettingsPage() {
         <div className="flex flex-col gap-6">
           <div className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-5">
             <div>
-              <h3 className="text-xs font-black text-slate-855 dark:text-white uppercase tracking-wider text-[9px] mb-1 flex items-center gap-1.5">
+              <h3 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider text-[9px] mb-1 flex items-center gap-1.5">
                 <svg
                   className="w-4.5 h-4.5 text-blue-600 dark:text-blue-500"
                   fill="none"
@@ -898,7 +895,7 @@ export default function InstructorSettingsPage() {
 
               <Button
                 type="submit"
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-950 dark:hover:bg-slate-915 text-white border border-slate-800/80 dark:border-slate-800 font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-1 rounded-xl uppercase tracking-wider text-[9px]"
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900 text-white border border-slate-800/80 dark:border-slate-800 font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-1 rounded-xl uppercase tracking-wider text-[9px]"
               >
                 + Adicionar Exceção
               </Button>
@@ -906,7 +903,7 @@ export default function InstructorSettingsPage() {
 
             {/* List of active Extra Days exceptions */}
             <div className="border-t border-border pt-4">
-              <span className="text-[9px] font-black text-slate-855 dark:text-white uppercase tracking-wider block mb-3">
+              <span className="text-[9px] font-black text-slate-900 dark:text-white uppercase tracking-wider block mb-3">
                 Exceções Ativas ({extraDays.length})
               </span>
 
@@ -967,7 +964,7 @@ export default function InstructorSettingsPage() {
           {/* Frota de Veículos Card */}
           <div className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col gap-5">
             <div>
-              <h3 className="text-xs font-black text-slate-855 dark:text-white uppercase tracking-wider text-[9px] mb-1 flex items-center gap-1.5">
+              <h3 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider text-[9px] mb-1 flex items-center gap-1.5">
                 <svg className="w-4.5 h-4.5 text-blue-600 dark:text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10M13 16h6a1 1 0 001-1v-4a1 1 0 00-1-1h-6m0 6v-4" />
@@ -1134,7 +1131,7 @@ export default function InstructorSettingsPage() {
                     <button
                       type="button"
                       onClick={() => setShowCatDropdown(!showCatDropdown)}
-                      className="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-905 text-xs focus:outline-none focus:border-blue-600 text-foreground dark:text-white flex items-center justify-between cursor-pointer text-left font-medium"
+                      className="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 text-foreground dark:text-white flex items-center justify-between cursor-pointer text-left font-medium"
                     >
                       <span>
                         {newVehCategory === "B" && "Cat. B (Carro)"}
@@ -1240,7 +1237,7 @@ export default function InstructorSettingsPage() {
               <Button
                 type="submit"
                 disabled={isAddingVeh}
-                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-950 dark:hover:bg-slate-915 text-white border border-slate-800/80 dark:border-slate-800 font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-1.5 rounded-xl uppercase tracking-wider text-[9px]"
+                className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900 text-white border border-slate-800/80 dark:border-slate-800 font-bold text-xs h-10 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer mt-1.5 rounded-xl uppercase tracking-wider text-[9px]"
               >
                 {isAddingVeh ? "Adicionando..." : "+ Cadastrar Veículo"}
               </Button>

@@ -208,7 +208,7 @@ export default function InstructorProfile() {
             {vehicles.map((v) => (
               <div
                 key={v.id}
-                className="bg-muted/50 dark:bg-slate-950/20 border border-border/40 dark:border-slate-800 rounded-2xl p-4 transition-all hover:border-slate-350 dark:hover:border-slate-750 relative overflow-hidden group min-h-[92px] flex flex-col justify-center"
+                className="bg-muted/50 dark:bg-slate-950/20 border border-border/40 dark:border-slate-800 rounded-2xl p-4 transition-all hover:border-slate-400 dark:hover:border-slate-800 relative overflow-hidden group min-h-[92px] flex flex-col justify-center"
               >
                 {/* Content block that blurs on hover */}
                 <div className="transition-all duration-300 group-hover:blur-[2px] group-hover:opacity-30 flex flex-col gap-2.5">
@@ -221,15 +221,15 @@ export default function InstructorProfile() {
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                    <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-350 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                       Placa: {v.plate || "N/D"}
                     </span>
                     {v.color && (
-                      <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-350 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Cor: {v.color}
                       </span>
                     )}
-                    <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-350 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="bg-slate-100 text-muted-foreground dark:bg-slate-800 dark:text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                       {v.automatic ? "Automático" : "Manual"}
                     </span>
                   </div>

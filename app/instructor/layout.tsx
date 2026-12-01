@@ -167,7 +167,7 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center w-16 active:scale-95 transition-transform duration-200 ${isActive ? "text-blue-600 dark:text-blue-500 font-bold" : "text-slate-450 dark:text-slate-400 font-medium"
+              className={`flex flex-col items-center justify-center w-16 active:scale-95 transition-transform duration-200 ${isActive ? "text-blue-600 dark:text-blue-500 font-bold" : "text-slate-500 dark:text-slate-400 font-medium"
                 }`}
             >
               <div className="mb-1">{isActive ? item.activeIcon : item.icon}</div>

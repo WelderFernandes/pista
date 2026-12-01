@@ -1,8 +1,9 @@
 "use client";
 
+import { EmptyState } from "@/components/patterns/empty-state";
 import { Modal } from "@/components/patterns/modal";
 import { useApp } from "@/lib/context";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -78,7 +79,7 @@ export default function StudentAgenda() {
         <h3 className="text-sm font-bold text-foreground border-b border-slate-50 pb-3">Cronograma de Aulas</h3>
 
         {studentClasses.length === 0 ? (
-          <p className="text-xs text-slate-400 py-6 text-center">Nenhuma aula agendada ainda.</p>
+          <EmptyState title="Nenhuma aula agendada ainda." className="py-6" />
         ) : (
           <div className="flex flex-col gap-4">
             {studentClasses.map((item) => (
@@ -142,7 +143,7 @@ export default function StudentAgenda() {
                     id="classType"
                     value={classType}
                     onChange={(e) => setClassType(e.target.value)}
-                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
+                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
                   >
                     <option value="Aula de Baliza">Aula de Baliza</option>
                     <option value="Prática de Direção">Prática de Direção</option>
@@ -171,7 +172,7 @@ export default function StudentAgenda() {
                       id="classTime"
                       value={classTime}
                       onChange={(e) => setClassTime(e.target.value)}
-                      className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
+                      className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-700 transition-colors duration-200 cursor-pointer font-medium"
                     >
                       <option value="08:00">08:00</option>
                       <option value="09:40">09:40</option>
