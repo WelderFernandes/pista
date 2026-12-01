@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyState } from "@/components/patterns/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import React, { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -72,7 +73,7 @@ export default function TeamPage() {
       case "admin":
         return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-red-500/10 text-red-600 dark:bg-red-950/30 dark:text-red-400 border border-red-500/20 uppercase tracking-wider">Administrador</span>;
       case "instructor":
-        return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-indigo-500/10 text-indigo-650 dark:bg-indigo-950/30 dark:text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">Instrutor</span>;
+        return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-indigo-500/10 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">Instrutor</span>;
       case "member":
         return <span className="px-2 py-0.5 rounded-full text-[8px] font-bold bg-emerald-500/10 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">Membro</span>;
       default:
@@ -98,7 +99,7 @@ export default function TeamPage() {
             
             <form onSubmit={handleInvite} className="flex flex-col gap-4">
               <div>
-                <Label htmlFor="invite-email" className="text-[10px] uppercase font-bold tracking-wider text-slate-405 dark:text-slate-400 mb-1.5 block">E-mail de Acesso</Label>
+                <Label htmlFor="invite-email" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-400 mb-1.5 block">E-mail de Acesso</Label>
                 <input
                   type="email"
                   id="invite-email"
@@ -111,7 +112,7 @@ export default function TeamPage() {
               </div>
 
               <div>
-                <Label htmlFor="invite-role" className="text-[10px] uppercase font-bold tracking-wider text-slate-405 dark:text-slate-400 mb-1.5 block">Papel (Função)</Label>
+                <Label htmlFor="invite-role" className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-400 mb-1.5 block">Papel (Função)</Label>
                 <select
                   id="invite-role"
                   value={roleInput}
@@ -127,7 +128,7 @@ export default function TeamPage() {
                 <p className="text-[10px] text-red-500 font-bold">{inviteError}</p>
               )}
               {inviteSuccess && (
-                <p className="text-[10px] text-emerald-600 dark:text-emerald-450 font-bold">{inviteSuccess}</p>
+                <p className="text-[10px] text-emerald-600 dark:text-emerald-500 font-bold">{inviteSuccess}</p>
               )}
 
               <Button
@@ -149,7 +150,7 @@ export default function TeamPage() {
                 <Spinner className="text-primary" />
               </div>
             ) : invitations.length === 0 ? (
-              <p className="text-[10px] text-slate-400 dark:text-muted-foreground font-semibold text-center py-4">Nenhum convite pendente.</p>
+              <EmptyState title="Nenhum convite pendente." className="py-4" />
             ) : (
               <div className="flex flex-col gap-3 max-h-[250px] overflow-y-auto pr-1">
                 {invitations.map((invite: any) => (
@@ -187,7 +188,7 @@ export default function TeamPage() {
                 <Spinner size="lg" className="text-primary" />
               </div>
             ) : members.length === 0 ? (
-              <p className="text-[10px] text-slate-400 dark:text-muted-foreground font-semibold text-center py-8">Nenhum membro ativo encontrado.</p>
+              <EmptyState title="Nenhum membro ativo encontrado." className="py-8" />
             ) : (
               <div className="flex flex-col gap-3">
                 {members.map((member: any) => (

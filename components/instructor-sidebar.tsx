@@ -245,7 +245,7 @@ export function InstructorSidebar({ isCollapsed, pathname }: InstructorSidebarPr
                 className={`flex items-center rounded-xl text-xs font-semibold transition-all hover:scale-[1.01] active:scale-[0.98] duration-200 ${isCollapsed ? "justify-center py-3 mx-2 px-0" : "gap-3 mx-3 px-4 py-2.5"
                   } ${isActive
                     ? "bg-card dark:bg-slate-900 text-blue-600 dark:text-blue-500 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-border/40 dark:border-slate-800/60 font-bold"
-                    : "text-muted-foreground dark:text-slate-450 hover:text-foreground dark:hover:text-white hover:bg-slate-200/30 dark:hover:bg-slate-800/30"
+                    : "text-muted-foreground dark:text-slate-500 hover:text-foreground dark:hover:text-white hover:bg-slate-200/30 dark:hover:bg-slate-800/30"
                   }`}
               >
                 {isActive ? item.activeIcon : item.icon}

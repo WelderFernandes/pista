@@ -739,7 +739,7 @@ export default function InstructorSetupPage() {
                     {vehiclesToCreate.map((v, i) => (
                       <div key={i} className="flex justify-between items-center bg-card dark:bg-slate-900 p-2.5 rounded-xl border border-border/60 dark:border-slate-800 text-xs">
                         <div>
-                          <p className="font-bold text-slate-805 dark:text-white">{v.name} {v.brand ? `(${v.brand})` : ""}</p>
+                          <p className="font-bold text-slate-800 dark:text-white">{v.name} {v.brand ? `(${v.brand})` : ""}</p>
                           <p className="text-[10px] text-muted-foreground font-medium">
                             Categoria: {v.category} • Placa: {v.plate || "N/D"} {v.color ? `• Cor: ${v.color}` : ""} • Câmbio: {v.automatic ? "Automático" : "Manual"}
                           </p>

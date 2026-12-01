@@ -302,7 +302,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           
           {/* Dual Mode Switcher Button - Dynamic sliding toggle */}
-          <div className="flex p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-350/20 dark:border-slate-800 rounded-2xl mb-10 relative max-w-md w-full mx-auto shadow-inner">
+          <div className="flex p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-400/20 dark:border-slate-800 rounded-2xl mb-10 relative max-w-md w-full mx-auto shadow-inner">
             <button
               onClick={() => {
                 setActiveMode("student");
@@ -338,7 +338,7 @@ export default function Home() {
               <span>Sua CNH com muito mais tranquilidade</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-500/10 text-rose-500 dark:text-rose-455 border border-rose-500/20 text-[10px] font-black uppercase tracking-widest mb-6 animate-float">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-500/10 text-rose-500 dark:text-rose-500 border border-rose-500/20 text-[10px] font-black uppercase tracking-widest mb-6 animate-float">
               <Sparkle className="w-4 h-4" />
               <span>TESTE GRÁTIS POR 7 DIAS — SEM CARTÃO</span>
             </span>
@@ -375,7 +375,7 @@ export default function Home() {
               className="mt-10 w-full max-w-3xl bg-card dark:bg-slate-900 border border-border dark:border-slate-800 p-4 md:p-6 rounded-2xl shadow-xl flex flex-col md:flex-row gap-4 text-left relative z-20 animate-fade-in-up delay-200"
             >
               <div className="flex-1 flex flex-col gap-1.5">
-                <label htmlFor="search-city" className="text-[10px] font-black uppercase tracking-wider text-muted-foreground dark:text-slate-450 flex items-center gap-1">
+                <label htmlFor="search-city" className="text-[10px] font-black uppercase tracking-wider text-muted-foreground dark:text-slate-500 flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-blue-500" />
                   Bairro ou Cidade
                 </label>
@@ -385,12 +385,12 @@ export default function Home() {
                   placeholder="Ex: Tucuruvi, São Paulo"
                   value={searchQueryLocal}
                   onChange={(e) => setSearchQueryLocal(e.target.value)}
-                  className="w-full bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs py-3 px-3 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl text-foreground dark:text-white placeholder-slate-405"
+                  className="w-full bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs py-3 px-3 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl text-foreground dark:text-white placeholder-slate-400"
                 />
               </div>
 
               <div className="flex-1 flex flex-col gap-1.5">
-                <label htmlFor="search-cat" className="text-[10px] font-black uppercase tracking-wider text-muted-foreground dark:text-slate-450 flex items-center gap-1">
+                <label htmlFor="search-cat" className="text-[10px] font-black uppercase tracking-wider text-muted-foreground dark:text-slate-500 flex items-center gap-1">
                   <Sparkle className="w-3.5 h-3.5 text-rose-500" />
                   Categoria de CNH
                 </label>
@@ -487,7 +487,7 @@ export default function Home() {
                     <div className="p-2.5 bg-blue-500/5 border-l-4 border-blue-600 rounded-xl flex items-center justify-between text-xs">
                       <div>
                         <p className="font-bold text-foreground dark:text-slate-200">08:00 - Mariana Souza (Cat. B)</p>
-                        <p className="text-[10px] text-slate-555 dark:text-slate-440">Ponto: Estação Metrô Tucuruvi</p>
+                        <p className="text-[10px] text-slate-600 dark:text-slate-400">Ponto: Estação Metrô Tucuruvi</p>
                       </div>
                       <span className="px-2 py-0.5 bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold text-[9px] uppercase tracking-wider rounded-xl">Confirmada</span>
                     </div>
@@ -495,17 +495,17 @@ export default function Home() {
                     <div className="p-2.5 bg-rose-500/5 border-l-4 border-rose-500 rounded-xl flex items-center justify-between text-xs">
                       <div>
                         <p className="font-bold text-foreground dark:text-slate-200">10:00 - Thiago Ramos (Cat. A)</p>
-                        <p className="text-[10px] text-slate-555 dark:text-slate-440">Ponto: Praça Central de Campinas</p>
+                        <p className="text-[10px] text-slate-600 dark:text-slate-400">Ponto: Praça Central de Campinas</p>
                       </div>
-                      <span className="px-2 py-0.5 bg-rose-500/10 text-rose-500 dark:text-rose-455 font-bold text-[9px] uppercase tracking-wider rounded-xl">Confirmar WhatsApp?</span>
+                      <span className="px-2 py-0.5 bg-rose-500/10 text-rose-500 dark:text-rose-500 font-bold text-[9px] uppercase tracking-wider rounded-xl">Confirmar WhatsApp?</span>
                     </div>
 
                     <div className="p-2.5 bg-slate-500/5 border-l-4 border-slate-400 rounded-xl flex items-center justify-between text-xs">
                       <div>
                         <p className="font-bold text-muted-foreground dark:text-slate-400">14:00 - Renato Silveira (Cat. D)</p>
-                        <p className="text-[10px] text-slate-555 dark:text-muted-foreground">Ponto: Centro de Treinamento</p>
+                        <p className="text-[10px] text-slate-600 dark:text-muted-foreground">Ponto: Centro de Treinamento</p>
                       </div>
-                      <span className="px-2 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-555 dark:text-slate-400 font-bold text-[9px] uppercase tracking-wider rounded-xl">Finalizada</span>
+                      <span className="px-2 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold text-[9px] uppercase tracking-wider rounded-xl">Finalizada</span>
                     </div>
                   </div>
                 </div>
@@ -523,7 +523,7 @@ export default function Home() {
                       </div>
                       <div>
                         <p className="font-bold text-xs text-foreground dark:text-slate-200">Mariana Souza</p>
-                        <p className="text-[9px] text-slate-555 dark:text-slate-455 font-medium">Exame previsto: 18/07</p>
+                        <p className="text-[9px] text-slate-600 dark:text-slate-500 font-medium">Exame previsto: 18/07</p>
                       </div>
                     </div>
                     <div className="space-y-1">
@@ -538,7 +538,7 @@ export default function Home() {
                   </div>
                   <div className="border-t border-border dark:border-slate-800 pt-3 mt-3">
                     <span className="text-[9px] text-slate-400 uppercase font-bold block mb-1">Última avaliação de treino</span>
-                    <p className="text-[10px] leading-tight text-slate-655 dark:text-slate-400 italic font-medium">&ldquo;Excelente controle de embreagem em aclive. Precisa revisar baliza na próxima aula.&rdquo;</p>
+                    <p className="text-[10px] leading-tight text-slate-700 dark:text-slate-400 italic font-medium">&ldquo;Excelente controle de embreagem em aclive. Precisa revisar baliza na próxima aula.&rdquo;</p>
                   </div>
                 </div>
 
@@ -560,10 +560,10 @@ export default function Home() {
                 }`}
               >
                 <span className={`text-3xl md:text-5xl font-black font-mono group-hover:scale-105 transition-transform duration-300 inline-block origin-left ${
-                  activeMode === "student" ? "text-blue-600 dark:text-blue-500" : "text-rose-500 dark:text-rose-455"
+                  activeMode === "student" ? "text-blue-600 dark:text-blue-500" : "text-rose-500 dark:text-rose-500"
                 }`}>{stat.value}</span>
                 <h4 className="font-black text-xs uppercase tracking-wider text-foreground dark:text-slate-200">{stat.label}</h4>
-                <p className="text-xs text-slate-555 dark:text-muted-foreground leading-relaxed font-medium">{stat.desc}</p>
+                <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed font-medium">{stat.desc}</p>
               </div>
             ))}
           </div>
@@ -578,7 +578,7 @@ export default function Home() {
             <h3 className="text-3xl md:text-5xl font-black uppercase text-foreground dark:text-white tracking-tighter">
               Como Funciona a Pista?
             </h3>
-            <p className="text-slate-555 dark:text-slate-400 mt-4 text-sm font-medium">
+            <p className="text-slate-600 dark:text-slate-400 mt-4 text-sm font-medium">
               Em apenas três passos simples você agenda suas aulas práticas e inicia a sua jornada rumo à habilitação.
             </p>
           </div>
@@ -595,7 +595,7 @@ export default function Home() {
                   {step.num}
                 </div>
                 <h4 className="font-black text-lg text-foreground dark:text-white uppercase leading-tight mt-2">{step.title}</h4>
-                <p className="text-xs text-slate-555 dark:text-slate-450 leading-relaxed font-medium">{step.desc}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-500 leading-relaxed font-medium">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -641,7 +641,7 @@ export default function Home() {
                   <WhatsappLogo className="w-6 h-6" />
                 </div>
                 <h4 className="font-black text-lg uppercase tracking-tight text-foreground dark:text-white mb-2 leading-tight">Cobrança e Lembretes Automáticos</h4>
-                <p className="text-xs text-slate-555 dark:text-slate-450 leading-relaxed font-medium">
+                <p className="text-xs text-slate-600 dark:text-slate-500 leading-relaxed font-medium">
                   Reduza as faltas e calotes. O sistema envia notificações automáticas no WhatsApp do aluno 24h antes da aula e disponibiliza o código PIX para acerto.
                 </p>
               </div>
@@ -654,7 +654,7 @@ export default function Home() {
                   <Coins className="w-6 h-6" />
                 </div>
                 <h4 className="font-black text-lg uppercase tracking-tight text-foreground dark:text-white mb-2 leading-tight">Gestão de Ganhos Sem Complicação</h4>
-                <p className="text-xs text-slate-555 dark:text-slate-450 leading-relaxed font-medium">
+                <p className="text-xs text-slate-600 dark:text-slate-500 leading-relaxed font-medium">
                   Saiba exatamente quanto você ganha por semana e quem está te devendo. Controle pacotes fechados, aulas avulsas e seus custos operacionais como combustível.
                 </p>
               </div>
@@ -663,7 +663,7 @@ export default function Home() {
 
             <div className="md:col-span-2 bg-muted dark:bg-slate-900/40 border border-border dark:border-slate-800 p-8 rounded-2xl flex flex-col justify-between gap-8 group">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-amber-500/10 dark:bg-amber-500/5 flex items-center justify-center text-amber-505 border border-amber-500/20 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 dark:bg-amber-500/5 flex items-center justify-center text-amber-500 border border-amber-500/20 mb-6">
                   <User className="w-6 h-6" />
                 </div>
                 <h4 className="font-black text-xl uppercase tracking-tight text-foreground dark:text-white mb-3">Fichas Digitais de Evolução do Aluno</h4>
@@ -672,7 +672,7 @@ export default function Home() {
                 </p>
               </div>
               <div>
-                <span className="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-505 font-bold font-mono text-[9px] uppercase tracking-wider rounded-xl border border-amber-500/20">
+                <span className="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-500 font-bold font-mono text-[9px] uppercase tracking-wider rounded-xl border border-amber-500/20">
                   Padrão DETRAN de Acompanhamento
                 </span>
               </div>
@@ -715,7 +715,7 @@ export default function Home() {
                     {feat.icon}
                   </div>
                   <h4 className="font-black text-xs uppercase tracking-wider text-foreground dark:text-slate-200 mt-1">{feat.title}</h4>
-                  <p className="text-xs text-muted-foreground dark:text-slate-455 leading-relaxed font-medium">{feat.desc}</p>
+                  <p className="text-xs text-muted-foreground dark:text-slate-500 leading-relaxed font-medium">{feat.desc}</p>
                 </div>
               ))}
             </div>
@@ -752,7 +752,7 @@ export default function Home() {
                   
                   <div>
                     <h4 className="font-black text-xl uppercase tracking-wider text-foreground dark:text-white mb-2">{plan.name}</h4>
-                    <p className="text-xs text-muted-foreground dark:text-slate-455 mb-6 font-medium leading-snug">{plan.desc}</p>
+                    <p className="text-xs text-muted-foreground dark:text-slate-500 mb-6 font-medium leading-snug">{plan.desc}</p>
                     
                     <div className="flex items-baseline gap-1 my-6">
                       <span className="text-xs font-bold text-muted-foreground">R$</span>
@@ -766,7 +766,7 @@ export default function Home() {
 
                     <ul className="space-y-3.5 border-t border-border dark:border-slate-800 pt-6">
                       {plan.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2.5 text-xs text-muted-foreground dark:text-slate-355">
+                        <li key={fIdx} className="flex items-start gap-2.5 text-xs text-muted-foreground dark:text-slate-400">
                           <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                           <span className="font-medium">{feat}</span>
                         </li>
@@ -844,11 +844,11 @@ export default function Home() {
           {(activeMode === "student" ? testimonialsStudent : testimonialsInstructor).map((test, idx) => (
             <div 
               key={idx} 
-              className={`bg-card dark:bg-slate-905 border border-border dark:border-slate-900 p-6 rounded-2xl flex flex-col justify-between gap-6 hover:-translate-y-1 transition-all duration-300 shadow-sm ${
+              className={`bg-card dark:bg-slate-900 border border-border dark:border-slate-900 p-6 rounded-2xl flex flex-col justify-between gap-6 hover:-translate-y-1 transition-all duration-300 shadow-sm ${
                 activeMode === "student" ? "hover:border-blue-600/30" : "hover:border-rose-500/30"
               }`}
             >
-              <p className="text-xs text-slate-655 dark:text-slate-350 leading-relaxed italic font-medium">
+              <p className="text-xs text-slate-700 dark:text-slate-400 leading-relaxed italic font-medium">
                 &ldquo;{test.quote}&rdquo;
               </p>
               
@@ -865,7 +865,7 @@ export default function Home() {
                 <div>
                   <h4 className="font-black text-xs text-foreground dark:text-white">{test.name}</h4>
                   <span className={`text-[10px] font-bold block ${
-                    activeMode === "student" ? "text-blue-600 dark:text-blue-500" : "text-rose-550"
+                    activeMode === "student" ? "text-blue-600 dark:text-blue-500" : "text-rose-600"
                   }`}>{test.role}</span>
                 </div>
               </div>
@@ -880,7 +880,7 @@ export default function Home() {
           <h3 className="text-3xl md:text-5xl font-black tracking-tighter uppercase text-foreground dark:text-white">
             PERGUNTAS FREQUENTES
           </h3>
-          <p className="text-slate-555 dark:text-slate-400 mt-3 text-sm font-medium">
+          <p className="text-slate-600 dark:text-slate-400 mt-3 text-sm font-medium">
             Ficou com alguma dúvida sobre a plataforma ou o agendamento? Veja as respostas rápidas abaixo.
           </p>
         </div>
@@ -902,7 +902,7 @@ export default function Home() {
                 </button>
                 
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 border-t border-border dark:border-slate-855 bg-muted/20 dark:bg-slate-950/30 text-xs text-muted-foreground dark:text-slate-400 leading-relaxed font-medium">
+                  <div className="px-6 pb-5 pt-1 border-t border-border dark:border-slate-900 bg-muted/20 dark:bg-slate-950/30 text-xs text-muted-foreground dark:text-slate-400 leading-relaxed font-medium">
                     {faq.answer}
                   </div>
                 )}
@@ -984,7 +984,7 @@ export default function Home() {
                   <h4 className="text-lg font-black uppercase tracking-tight text-foreground dark:text-white mt-3">
                     Inicie seu Teste de 7 Dias Grátis
                   </h4>
-                  <p className="text-xs text-muted-foreground dark:text-slate-450 leading-relaxed font-medium">
+                  <p className="text-xs text-muted-foreground dark:text-slate-500 leading-relaxed font-medium">
                     Preencha os dados abaixo. Nós criaremos o seu ambiente temporário em segundos. Sem cartão!
                   </p>
                 </div>
@@ -995,7 +995,7 @@ export default function Home() {
                       Nome Completo
                     </label>
                     <div className="relative">
-                      <User className="absolute left-3 top-3.5 w-4 h-4 text-slate-455 dark:text-muted-foreground" />
+                      <User className="absolute left-3 top-3.5 w-4 h-4 text-slate-500 dark:text-muted-foreground" />
                       <input
                         id="lead-name"
                         type="text"
@@ -1003,7 +1003,7 @@ export default function Home() {
                         placeholder="Ex: Carlos Silva"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full pl-9 pr-4 py-3 bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs text-foreground dark:text-white placeholder-slate-400 dark:placeholder-slate-555 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl"
+                        className="w-full pl-9 pr-4 py-3 bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs text-foreground dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl"
                       />
                     </div>
                   </div>
@@ -1013,7 +1013,7 @@ export default function Home() {
                       E-mail Profissional
                     </label>
                     <div className="relative">
-                      <EnvelopeSimple className="absolute left-3 top-3.5 w-4 h-4 text-slate-455 dark:text-muted-foreground" />
+                      <EnvelopeSimple className="absolute left-3 top-3.5 w-4 h-4 text-slate-500 dark:text-muted-foreground" />
                       <input
                         id="lead-email"
                         type="email"
@@ -1021,7 +1021,7 @@ export default function Home() {
                         placeholder="carlos@exemplo.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full pl-9 pr-4 py-3 bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs text-foreground dark:text-white placeholder-slate-400 dark:placeholder-slate-555 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl"
+                        className="w-full pl-9 pr-4 py-3 bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs text-foreground dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl"
                       />
                     </div>
                   </div>
@@ -1031,7 +1031,7 @@ export default function Home() {
                       WhatsApp (para alertas)
                     </label>
                     <div className="relative">
-                      <WhatsappLogo className="absolute left-3 top-3.5 w-4 h-4 text-slate-455 dark:text-muted-foreground" />
+                      <WhatsappLogo className="absolute left-3 top-3.5 w-4 h-4 text-slate-500 dark:text-muted-foreground" />
                       <input
                         id="lead-phone"
                         type="tel"
@@ -1039,7 +1039,7 @@ export default function Home() {
                         placeholder="(11) 99999-9999"
                         value={formData.phone}
                         onChange={handlePhoneChange}
-                        className="w-full pl-9 pr-4 py-3 bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs text-foreground dark:text-white placeholder-slate-400 dark:placeholder-slate-555 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl"
+                        className="w-full pl-9 pr-4 py-3 bg-muted dark:bg-slate-950 border border-border dark:border-slate-800 text-xs text-foreground dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:border-blue-600 focus:outline-hidden transition-colors rounded-xl"
                       />
                     </div>
                   </div>
@@ -1049,7 +1049,7 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-rose-500 hover:bg-rose-600 disabled:bg-rose-650 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-300 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-rose-500 hover:bg-rose-600 disabled:bg-rose-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-300 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -1076,7 +1076,7 @@ export default function Home() {
                 <h4 className="text-xl font-black uppercase tracking-tight text-foreground dark:text-white">
                   Acesso Liberado!
                 </h4>
-                <p className="text-xs text-slate-555 dark:text-slate-450 max-w-xs leading-relaxed font-medium">
+                <p className="text-xs text-slate-600 dark:text-slate-500 max-w-xs leading-relaxed font-medium">
                   Parabéns, <strong>{formData.name}</strong>! <br />
                   Seu ambiente Pista de teste gratuito foi configurado. Redirecionando você para o painel...
                 </p>

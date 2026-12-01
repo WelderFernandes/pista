@@ -288,9 +288,9 @@ export default function InstructorsPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Ex: Amanda, Pinheiros, São Paulo..."
-                    className="w-full bg-card border border-border text-foreground dark:bg-slate-950/60 dark:border-slate-800/80 dark:text-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:border-blue-600/60 transition-all duration-300 shadow-xs"
+                    className="w-full bg-card border border-border text-foreground dark:bg-slate-950/60 dark:border-slate-800/80 dark:text-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600/60 transition-all duration-300 shadow-xs"
                   />
-                  <MagnifyingGlass className="w-4 h-4 text-slate-450 dark:text-muted-foreground absolute left-3.5 top-3.5" />
+                  <MagnifyingGlass className="w-4 h-4 text-slate-500 dark:text-muted-foreground absolute left-3.5 top-3.5" />
                 </div>
               </div>
 
@@ -300,7 +300,7 @@ export default function InstructorsPage() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full bg-card border border-border text-foreground dark:bg-slate-950/60 dark:border-slate-800/80 dark:text-slate-200 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-blue-600/60 transition-all duration-300 shadow-xs"
+                  className="w-full bg-card border border-border text-foreground dark:bg-slate-950/60 dark:border-slate-800/80 dark:text-slate-200 rounded-xl px-3 py-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600/60 transition-all duration-300 shadow-xs"
                 >
                   <option value="TODAS">Todas as Categorias</option>
                   <option value="A">Moto (Cat. A)</option>
@@ -327,7 +327,7 @@ export default function InstructorsPage() {
               <div className="flex flex-col gap-2 md:col-span-2">
                 <div className="flex justify-between items-center text-[10px] text-muted-foreground dark:text-slate-400 uppercase tracking-wider font-bold">
                   <span>Valor Máximo por Aula</span>
-                  <span className="text-blue-600 dark:text-blue-450 font-semibold">R$ {maxPrice} / 50min</span>
+                  <span className="text-blue-600 dark:text-blue-500 font-semibold">R$ {maxPrice} / 50min</span>
                 </div>
                 <input
                   type="range"
@@ -344,7 +344,7 @@ export default function InstructorsPage() {
               <div className="flex flex-col gap-2">
                 <div className="flex justify-between items-center text-[10px] text-muted-foreground dark:text-slate-400 uppercase tracking-wider font-bold">
                   <span>Distância Máxima</span>
-                  <span className="text-blue-600 dark:text-blue-450 font-semibold">{maxRadius} km</span>
+                  <span className="text-blue-600 dark:text-blue-500 font-semibold">{maxRadius} km</span>
                 </div>
                 <input
                   type="range"
@@ -449,7 +449,7 @@ export default function InstructorsPage() {
                       {inst.categories.map((cat) => (
                         <span
                           key={cat}
-                          className="text-[9px] font-black px-2.5 py-0.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-blue-600 dark:text-blue-450 uppercase tracking-wider"
+                          className="text-[9px] font-black px-2.5 py-0.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-blue-600 dark:text-blue-500 uppercase tracking-wider"
                         >
                           Cat. {cat}
                         </span>
@@ -563,7 +563,7 @@ export default function InstructorsPage() {
                   <p><span className="text-muted-foreground font-bold">Instrutor:</span> <span className="text-foreground dark:text-slate-300 font-semibold">{selectedInstructor.name}</span></p>
                   <p><span className="text-muted-foreground font-bold">Horário Solicitado:</span> <span className="text-blue-600 dark:text-blue-500 font-extrabold">{selectedDate.split("-").reverse().join("/")} às {selectedSlot}</span></p>
                   <p><span className="text-muted-foreground font-bold">Ponto de Encontro:</span> <span className="text-foreground dark:text-slate-300 font-semibold">{bookingMeetingPoint}</span></p>
-                  <p><span className="text-muted-foreground font-bold">Status do Agendamento:</span> <span className="text-yellow-600 dark:text-yellow-650 bg-yellow-500/10 dark:bg-yellow-555/10 px-2 py-0.5 rounded font-extrabold border border-yellow-500/20 dark:border-yellow-500/20 uppercase text-[9px]">Pendente de Aprovação</span></p>
+                  <p><span className="text-muted-foreground font-bold">Status do Agendamento:</span> <span className="text-yellow-600 dark:text-yellow-700 bg-yellow-500/10 dark:bg-yellow-600/10 px-2 py-0.5 rounded font-extrabold border border-yellow-500/20 dark:border-yellow-500/20 uppercase text-[9px]">Pendente de Aprovação</span></p>
                 </div>
                 <p className="text-xs text-muted-foreground dark:text-slate-400 max-w-sm leading-relaxed">
                   A solicitação foi adicionada ao painel do instrutor. Ele entrará em contato via WhatsApp no número <strong className="text-foreground dark:text-slate-200">{bookingPhone}</strong> para confirmar a aula.
@@ -634,7 +634,7 @@ export default function InstructorsPage() {
                         btnStyle = "bg-slate-100 opacity-40 border border-border text-muted-foreground dark:bg-slate-950 dark:opacity-40 dark:border-slate-950 dark:text-muted-foreground cursor-not-allowed text-[10px]";
                       } else if (details.isOccupied) {
                         label = "Ocupado";
-                        btnStyle = "bg-red-50 border border-red-100 text-red-600/60 dark:bg-red-955/20 dark:border-red-955/30 dark:text-red-500/75 cursor-not-allowed text-[10px]";
+                        btnStyle = "bg-red-50 border border-red-100 text-red-600/60 dark:bg-red-950/20 dark:border-red-950/30 dark:text-red-500/75 cursor-not-allowed text-[10px]";
                       } else if (isSelected) {
                         btnStyle = "bg-orange-600 border border-orange-600 text-white font-extrabold shadow-sm";
                       }
@@ -719,7 +719,7 @@ export default function InstructorsPage() {
                             id="bookingCategory"
                             value={bookingCategory}
                             onChange={(e) => setBookingCategory(e.target.value)}
-                            className="flex h-10 w-full rounded-xl border border-border bg-muted dark:border-slate-800 dark:bg-slate-950 px-3.5 py-2 text-xs text-foreground dark:text-white focus:outline-none focus:border-slate-350 dark:focus:border-slate-700 transition-colors duration-200"
+                            className="flex h-10 w-full rounded-xl border border-border bg-muted dark:border-slate-800 dark:bg-slate-950 px-3.5 py-2 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-slate-400 dark:focus:border-slate-700 transition-colors duration-200"
                           >
                             {selectedInstructor.categories.map((c) => (
                               <option key={c} value={c}>
@@ -737,7 +737,7 @@ export default function InstructorsPage() {
                             id="bookingMeetingPoint"
                             value={bookingMeetingPoint}
                             onChange={(e) => setBookingMeetingPoint(e.target.value)}
-                            className="flex h-10 w-full rounded-xl border border-border bg-muted dark:border-slate-800 dark:bg-slate-950 px-3.5 py-2 text-xs text-foreground dark:text-white focus:outline-none focus:border-slate-350 dark:focus:border-slate-700 transition-colors duration-200"
+                            className="flex h-10 w-full rounded-xl border border-border bg-muted dark:border-slate-800 dark:bg-slate-950 px-3.5 py-2 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-slate-400 dark:focus:border-slate-700 transition-colors duration-200"
                           >
                             {selectedInstructor.meetingPoints.map((mp) => (
                               <option key={mp} value={mp}>
@@ -764,7 +764,7 @@ export default function InstructorsPage() {
       )}
 
       {/* Footer */}
-      <footer className="w-full text-center py-6 text-muted-foreground dark:text-slate-655 text-[10px] z-10 border-t border-border dark:border-slate-900 bg-muted dark:bg-slate-950 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto px-6 gap-4 sm:gap-0 transition-colors duration-300">
+      <footer className="w-full text-center py-6 text-muted-foreground dark:text-slate-700 text-[10px] z-10 border-t border-border dark:border-slate-900 bg-muted dark:bg-slate-950 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto px-6 gap-4 sm:gap-0 transition-colors duration-300">
         <span className="font-medium">Pista S.A. &copy; {new Date().getFullYear()}</span>
         <div className="flex gap-6 font-medium">
           <Link href="/politica-de-privacidade" className="hover:text-foreground dark:hover:text-white transition-colors">Termos de Uso</Link>

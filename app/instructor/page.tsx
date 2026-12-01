@@ -1,7 +1,7 @@
 "use client";
 
 import { Modal } from "@/components/patterns/modal";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
 import Image from "next/image";
@@ -156,7 +156,7 @@ export default function InstructorDashboard() {
             </h3>
             <Link
               href="/instructor/agenda"
-              className="text-[10px] text-blue-600 dark:text-blue-450 font-bold hover:text-blue-700 transition-colors flex items-center gap-1 active:scale-95"
+              className="text-[10px] text-blue-600 dark:text-blue-500 font-bold hover:text-blue-700 transition-colors flex items-center gap-1 active:scale-95"
             >
               Ver agenda completa
               <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -252,7 +252,7 @@ export default function InstructorDashboard() {
           <div>
             <h3 className="text-sm font-bold text-foreground dark:text-white mb-4 flex items-center justify-between">
               <span>Alunos Recentes</span>
-              <Link href="/instructor/students" className="text-[10px] text-blue-600 dark:text-blue-450 font-bold hover:underline active:scale-95">Ver todos</Link>
+              <Link href="/instructor/students" className="text-[10px] text-blue-600 dark:text-blue-500 font-bold hover:underline active:scale-95">Ver todos</Link>
             </h3>
             <div className="flex flex-col gap-3.5">
               {students.slice(0, 3).map((st) => (
@@ -283,7 +283,7 @@ export default function InstructorDashboard() {
       <div className="fixed bottom-24 right-6 z-40 md:hidden">
         <button
           onClick={() => setShowAddModal(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white w-14 h-14 rounded-full shadow-xl shadow-blue-650/30 flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+          className="bg-blue-600 hover:bg-blue-700 text-white w-14 h-14 rounded-full shadow-xl shadow-blue-700/30 flex items-center justify-center active:scale-95 transition-all cursor-pointer"
         >
           <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -314,7 +314,7 @@ export default function InstructorDashboard() {
                     id="selectedStudent"
                     value={selectedStudent}
                     onChange={(e) => setSelectedStudent(e.target.value)}
-                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 dark:focus:border-slate-755 transition-colors duration-200 cursor-pointer font-medium"
+                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-800 transition-colors duration-200 cursor-pointer font-medium"
                   >
                     {students.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -332,7 +332,7 @@ export default function InstructorDashboard() {
                     id="classType"
                     value={classType}
                     onChange={(e) => setClassType(e.target.value)}
-                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 dark:focus:border-slate-755 transition-colors duration-200 cursor-pointer font-medium"
+                    className="w-full rounded-xl border border-border dark:border-slate-800 bg-card dark:bg-slate-900 p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 dark:focus:border-slate-800 transition-colors duration-200 cursor-pointer font-medium"
                   >
                     <option value="Aula de Baliza">Aula de Baliza</option>
                     <option value="Prática de Direção">Prática de Direção</option>

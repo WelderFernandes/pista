@@ -136,7 +136,7 @@ export function RatingModal({ classSessionId, studentName, classType, onClose }:
               onChange={(e) => setComment(e.target.value)}
               rows={3}
               placeholder="Deixe seu feedback sobre a aula..."
-              className="w-full rounded-lg border border-border dark:border-slate-700 bg-muted dark:bg-slate-900 p-3 text-sm text-foreground dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
+              className="w-full rounded-lg border border-border dark:border-slate-700 bg-muted dark:bg-slate-900 p-3 text-sm text-foreground dark:text-white focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:border-transparent transition-colors"
             ></textarea>
           </div>
           {error && (

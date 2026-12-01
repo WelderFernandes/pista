@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyState } from "@/components/patterns/empty-state";
 import { use, useState } from "react";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
@@ -163,7 +164,7 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
               />
             </div>
           </div>
-          <div className="border-t border-border/30 dark:border-slate-800 mt-4 pt-3 flex items-center justify-between text-[10px] text-slate-450 dark:text-slate-400">
+          <div className="border-t border-border/30 dark:border-slate-800 mt-4 pt-3 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
             <span className="font-medium">Exame Estimado</span>
             <span className="font-bold text-foreground dark:text-slate-300">Meados de Junho/2026</span>
           </div>
@@ -187,14 +188,14 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
             <h4 className="font-bold text-foreground dark:text-white uppercase tracking-wider text-[9px] mb-1">Status Financeiro</h4>
             {student.pendingPayment > 0 ? (
               <>
-                <span className="bg-amber-50 border border-amber-100/50 text-amber-750 dark:bg-amber-950/30 dark:text-amber-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                <span className="bg-amber-50 border border-amber-100/50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mb-1">
                   Fatura Pendente
                 </span>
                 <p className="text-lg font-black text-amber-600 dark:text-amber-500">{formatCentsToBRL(student.pendingPayment)}</p>
               </>
             ) : (
               <>
-                <span className="bg-emerald-50 border border-emerald-100/50 text-emerald-755 dark:bg-emerald-950/30 dark:text-emerald-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                <span className="bg-emerald-50 border border-emerald-100/50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mb-1">
                   Totalmente Pago
                 </span>
                 <p className="text-[10px] text-slate-400 dark:text-muted-foreground font-semibold">Pacote contratado 100% quitado</p>
@@ -223,22 +224,22 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
           <form onSubmit={handleAddVehicle} className="mb-4 bg-slate-55/60 dark:bg-slate-950/40 p-4 rounded-xl border border-border/50 dark:border-slate-800/80 flex flex-col gap-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[8px] font-bold text-slate-450 dark:text-muted-foreground uppercase tracking-wider block mb-1">Nome do Veículo</label>
+                <label className="text-[8px] font-bold text-slate-500 dark:text-muted-foreground uppercase tracking-wider block mb-1">Nome do Veículo</label>
                 <input
                   type="text"
                   required
                   value={newVehName}
                   onChange={(e) => setNewVehName(e.target.value)}
                   placeholder="Ex: Fiat Uno 1.0"
-                  className="w-full px-3 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-3 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600"
                 />
               </div>
               <div>
-                <label className="text-[8px] font-bold text-slate-455 dark:text-muted-foreground uppercase tracking-wider block mb-1">Categoria</label>
+                <label className="text-[8px] font-bold text-slate-500 dark:text-muted-foreground uppercase tracking-wider block mb-1">Categoria</label>
                 <select
                   value={newVehCategory}
                   onChange={(e) => setNewVehCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-3 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600"
                 >
                   <option value="B">Cat. B (Carro)</option>
                   <option value="A">Cat. A (Moto)</option>
@@ -250,33 +251,33 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
 
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="text-[8px] font-bold text-slate-450 dark:text-slate-555 uppercase tracking-wider block mb-1">Marca</label>
+                <label className="text-[8px] font-bold text-slate-500 dark:text-slate-600 uppercase tracking-wider block mb-1">Marca</label>
                 <input
                   type="text"
                   value={newVehBrand}
                   onChange={(e) => setNewVehBrand(e.target.value)}
                   placeholder="Fiat"
-                  className="w-full px-2.5 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-2.5 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600"
                 />
               </div>
               <div>
-                <label className="text-[8px] font-bold text-slate-450 dark:text-slate-555 uppercase tracking-wider block mb-1">Placa</label>
+                <label className="text-[8px] font-bold text-slate-500 dark:text-slate-600 uppercase tracking-wider block mb-1">Placa</label>
                 <input
                   type="text"
                   value={newVehPlate}
                   onChange={(e) => setNewVehPlate(e.target.value)}
                   placeholder="XYZ9W87"
-                  className="w-full px-2.5 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus:outline-none focus:border-blue-655"
+                  className="w-full px-2.5 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-700"
                 />
               </div>
               <div>
-                <label className="text-[8px] font-bold text-slate-450 dark:text-slate-555 uppercase tracking-wider block mb-1">Cor</label>
+                <label className="text-[8px] font-bold text-slate-500 dark:text-slate-600 uppercase tracking-wider block mb-1">Cor</label>
                 <input
                   type="text"
                   value={newVehColor}
                   onChange={(e) => setNewVehColor(e.target.value)}
                   placeholder="Vermelho"
-                  className="w-full px-2.5 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus:outline-none focus:border-blue-655"
+                  className="w-full px-2.5 py-2 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-700"
                 />
               </div>
             </div>
@@ -303,7 +304,7 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
                 </div>
                 <button
                   onClick={() => deleteVehicle(v.id)}
-                  className="text-xs text-red-550 hover:text-red-700 font-bold hover:underline cursor-pointer"
+                  className="text-xs text-red-600 hover:text-red-700 font-bold hover:underline cursor-pointer"
                 >
                   Remover
                 </button>
@@ -316,7 +317,7 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
       {/* Instructor Notes */}
       <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
         <div className="flex justify-between items-center mb-4">
-          <h4 className="font-bold text-slate-855 dark:text-white uppercase tracking-wider text-[9px]">Observações do Instrutor</h4>
+          <h4 className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[9px]">Observações do Instrutor</h4>
           <button
             onClick={() => setIsEditingNotes(!isEditingNotes)}
             className="text-xs text-blue-600 dark:text-blue-500 font-bold hover:underline"
@@ -329,7 +330,7 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full h-24 p-3 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-950 focus:outline-none focus:border-blue-600 transition-colors font-medium leading-relaxed"
+            className="w-full h-24 p-3 rounded-xl border border-border/60 dark:border-slate-800 text-xs text-foreground dark:text-white bg-card dark:bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 transition-colors font-medium leading-relaxed"
           />
         ) : (
           <p className="text-xs text-muted-foreground dark:text-slate-400 bg-card dark:bg-slate-950 p-4 rounded-xl border border-border/40 dark:border-slate-900 leading-relaxed font-semibold">
@@ -340,9 +341,9 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
 
       {/* Student Class History */}
       <section className="bg-card/80 dark:bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
-        <h4 className="font-bold text-slate-855 dark:text-white uppercase tracking-wider text-[9px] mb-4">Histórico de Aulas</h4>
+        <h4 className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[9px] mb-4">Histórico de Aulas</h4>
         {studentClasses.length === 0 ? (
-          <p className="text-xs text-slate-400 dark:text-muted-foreground font-semibold py-4">Nenhuma aula registrada para este aluno.</p>
+          <EmptyState title="Nenhuma aula registrada para este aluno." className="py-4" />
         ) : (
           <div className="flex flex-col gap-3">
             {studentClasses.map((c) => (
@@ -358,10 +359,10 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
                 </div>
                 <div className="flex items-center gap-2">
                   <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider border ${
-                    c.status === "Confirmada" ? "bg-blue-50 text-blue-600 border-blue-100/50 dark:bg-blue-950/30 dark:text-blue-450" :
+                    c.status === "Confirmada" ? "bg-blue-50 text-blue-600 border-blue-100/50 dark:bg-blue-950/30 dark:text-blue-500" :
                     c.status === "Concluída" ? "bg-emerald-50 text-emerald-700 border-emerald-100/50 dark:bg-emerald-950/30 dark:text-emerald-400" :
                     c.status === "Cancelada" ? "bg-red-50 text-red-700 border-red-100/50 dark:bg-red-950/30 dark:text-red-400" :
-                    "bg-yellow-50 text-yellow-750 border-yellow-100/50 dark:bg-yellow-950/30 dark:text-yellow-400"
+                    "bg-yellow-50 text-yellow-800 border-yellow-100/50 dark:bg-yellow-950/30 dark:text-yellow-400"
                   }`}>
                     {c.status}
                   </span>
@@ -369,7 +370,7 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
                   {c.status === "Pendente" && (
                     <button
                       onClick={() => confirmClass(c.id)}
-                      className="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-750 text-white rounded-lg text-[9px] font-bold uppercase tracking-wider cursor-pointer active:scale-95 transition-all"
+                      className="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-800 text-white rounded-lg text-[9px] font-bold uppercase tracking-wider cursor-pointer active:scale-95 transition-all"
                     >
                       Confirmar
                     </button>
@@ -377,7 +378,7 @@ export default function StudentDetails({ params }: { params: Promise<{ id: strin
                   {c.status === "Confirmada" && (
                     <button
                       onClick={() => completeClass(c.id)}
-                      className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-755 text-white rounded-lg text-[9px] font-bold uppercase tracking-wider cursor-pointer active:scale-95 transition-all"
+                      className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-800 text-white rounded-lg text-[9px] font-bold uppercase tracking-wider cursor-pointer active:scale-95 transition-all"
                     >
                       Concluir
                     </button>

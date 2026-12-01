@@ -204,7 +204,7 @@ export function LoginForm() {
             <h2 className="text-2xl font-black uppercase text-foreground dark:text-white tracking-tight">
               {mode === "login" ? "Bem-vindo de volta" : "Crie sua conta"}
             </h2>
-            <p className="text-xs text-slate-555 dark:text-slate-400 mt-1.5 font-medium">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 font-medium">
               {mode === "login"
                 ? "Digite suas credenciais de acesso abaixo."
                 : (profile === "instructor"

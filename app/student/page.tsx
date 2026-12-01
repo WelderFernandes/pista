@@ -3,7 +3,7 @@
 import { Modal } from "@/components/patterns/modal";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { formatCentsToBRL } from "@/lib/utils";
 
 import { useSession } from "@/lib/auth-client";
@@ -226,7 +226,7 @@ export default function StudentDashboard() {
               </div>
             </div>
 
-            <p className="text-[10px] uppercase font-bold tracking-wider text-slate-450 dark:text-muted-foreground mb-1">Valor da fatura</p>
+            <p className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-muted-foreground mb-1">Valor da fatura</p>
             <p className="text-2xl font-black text-blue-600 dark:text-blue-500 mb-6">{formatCentsToBRL(student.pendingPayment)}</p>
 
             <button

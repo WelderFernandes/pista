@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyState } from "@/components/patterns/empty-state";
 import { useApp } from "@/lib/context";
 import { formatCentsToBRL } from "@/lib/utils";
 
@@ -105,7 +106,7 @@ export default function InstructorFinance() {
               className="flex items-center justify-between p-3.5 rounded-xl bg-card dark:bg-slate-950 border border-border/40 dark:border-slate-900 hover:border-blue-200 dark:hover:border-blue-900 hover:scale-[1.005] active:scale-[0.995] transition-all duration-200 shadow-xs"
             >
               <div>
-                <h4 className="text-xs font-bold text-foreground dark:text-slate-205">{t.description}</h4>
+                <h4 className="text-xs font-bold text-foreground dark:text-slate-200">{t.description}</h4>
                 <p className="text-[10px] text-slate-400 dark:text-muted-foreground mt-1 font-medium">
                   {t.studentName} • {new Date(t.date + "T00:00:00").toLocaleDateString("pt-BR", { day: 'numeric', month: 'short' })}
                 </p>
@@ -121,7 +122,7 @@ export default function InstructorFinance() {
             </div>
           ))}
           {transactions.length === 0 && (
-            <p className="text-xs text-slate-400 dark:text-muted-foreground text-center py-6">Nenhuma transação encontrada.</p>
+            <EmptyState title="Nenhuma transação encontrada." className="py-6" />
           )}
         </div>
       </section>

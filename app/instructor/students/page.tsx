@@ -1,7 +1,8 @@
 "use client";
 
+import { EmptyState } from "@/components/patterns/empty-state";
 import { Modal } from "@/components/patterns/modal";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
@@ -97,7 +98,7 @@ export default function InstructorStudents() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar aluno por nome..."
-          className="w-full pl-10 pr-4 py-3 bg-card/80 dark:bg-slate-900/80 backdrop-blur-md rounded-xl border border-border/40 dark:border-slate-800/60 text-xs text-foreground dark:text-white focus:outline-none focus:border-blue-600 transition-colors shadow-xs"
+          className="w-full pl-10 pr-4 py-3 bg-card/80 dark:bg-slate-900/80 backdrop-blur-md rounded-xl border border-border/40 dark:border-slate-800/60 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus:border-blue-600 transition-colors shadow-xs"
         />
       </div>
 
@@ -105,7 +106,7 @@ export default function InstructorStudents() {
       <section className="flex flex-col gap-4">
         {filteredStudents.length === 0 ? (
           <div className="text-center py-10 bg-card/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-border/40 dark:border-slate-800/60 shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
-            <p className="text-xs text-slate-400 font-medium">Nenhum aluno encontrado para sua busca.</p>
+            <EmptyState title="Nenhum aluno encontrado para sua busca." />
           </div>
         ) : (
           filteredStudents.map((student) => (
@@ -132,7 +133,7 @@ export default function InstructorStudents() {
                 <div className="text-right hidden sm:block">
                   <span className="text-[9px] text-slate-400 dark:text-muted-foreground block font-bold uppercase tracking-wider">Progresso prático</span>
                   <div className="flex items-center gap-2 mt-1.5">
-                    <div className="w-20 h-1.5 bg-slate-100 dark:bg-slate-855 rounded-full overflow-hidden">
+                    <div className="w-20 h-1.5 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden">
                       <div
                         className="h-full bg-blue-600 dark:bg-blue-500 rounded-full transition-all"
                         style={{ width: `${student.progress}%` }}
@@ -195,7 +196,7 @@ export default function InstructorStudents() {
                 <div className="mt-1">
                   <select
                     id="studentCategory"
-                    className={`w-full rounded-xl border p-2.5 text-xs text-foreground dark:text-white focus:outline-none transition-colors duration-200 cursor-pointer font-medium ${errors.category ? "border-red-500 focus:border-red-500" : "border-border dark:border-slate-800 bg-card dark:bg-slate-900 focus:border-blue-600 dark:focus:border-slate-700"}`}
+                    className={`w-full rounded-xl border p-2.5 text-xs text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 transition-colors duration-200 cursor-pointer font-medium ${errors.category ? "border-red-500 focus:border-red-500" : "border-border dark:border-slate-800 bg-card dark:bg-slate-900 focus:border-blue-600 dark:focus:border-slate-700"}`}
                     {...register("category")}
                   >
                     <option value="B (Carro)">B (Carro)</option>
