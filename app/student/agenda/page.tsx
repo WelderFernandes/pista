@@ -1,8 +1,8 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { useApp } from "@/lib/context";
 import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -17,12 +17,7 @@ export default function StudentAgenda() {
   const [showRequestModal, setShowRequestModal] = useState(false);
   const [showRatingModal, setShowRatingModal] = useState(false);
   const [ratingClassId, setRatingClassId] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   // Form state
   const [classType, setClassType] = useState("Aula de Baliza");
@@ -125,8 +120,7 @@ export default function StudentAgenda() {
           </div>
         )}
       </section>      {/* Request Modal */}
-      {showRequestModal && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <Modal open={showRequestModal} onOpenChange={(o) => { if (!o) setShowRequestModal(false); }} title="Solicitar aula">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
             <button
               onClick={() => setShowRequestModal(false)}
@@ -213,9 +207,7 @@ export default function StudentAgenda() {
               </Button>
             </form>
           </div>
-        </div>,
-        document.body
-      )}
+      </Modal>
 
       {/* Rating Modal */}
       {ratingClassId && showRatingModal && (

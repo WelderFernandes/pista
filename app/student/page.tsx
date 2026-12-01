@@ -1,9 +1,9 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { formatCentsToBRL } from "@/lib/utils";
 
 import { useSession } from "@/lib/auth-client";
@@ -12,12 +12,7 @@ export default function StudentDashboard() {
   const { data: session } = useSession();
   const { students, classes, payPendingPayment } = useApp();
   const [showPixModal, setShowPixModal] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   // Busca o estudante associado ao usuário logado, com fallbacks caso ainda não carregado ou sem vínculo
   const student = students.find((s) => s.userId === session?.user?.id) || students.find((s) => s.id === "mariana-costa") || students[0];
@@ -204,8 +199,7 @@ export default function StudentDashboard() {
       </section>
 
       {/* PIX Payment Modal */}
-      {showPixModal && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <Modal open={showPixModal} onOpenChange={(o) => { if (!o) setShowPixModal(false); }} title="Pagamento via PIX">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-sm w-full relative text-center animate-scale-up">
             <button
               onClick={() => setShowPixModal(false)}
@@ -242,9 +236,7 @@ export default function StudentDashboard() {
               Confirmar Pagamento Realizado
             </button>
           </div>
-        </div>,
-        document.body
-      )}
+      </Modal>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { useState, useRef, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { useApp } from "@/lib/context";
 import { ClassSession } from "@/lib/store";
 import { Input } from "@/components/ui/input";
@@ -110,12 +110,7 @@ export default function InstructorAgenda() {
   const lunchEnd = settings?.lunchEnd || "13:30";
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   // Lock body scroll when detail sheet is open on mobile to prevent background scrolling
   useEffect(() => {
@@ -448,8 +443,7 @@ export default function InstructorAgenda() {
       </section>
 
       {/* Add Appointment Modal */}
-      {showAddModal && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <Modal open={showAddModal} onOpenChange={(o) => { if (!o) setShowAddModal(false); }} title="Novo agendamento">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
             <button
               onClick={() => setShowAddModal(false)}
@@ -520,13 +514,11 @@ export default function InstructorAgenda() {
               </Button>
             </form>
           </div>
-        </div>,
-        document.body
-      )}
+      </Modal>
 
       {/* Appointment Detail Bottom-Drawer Modal */}
-      {selectedClass && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-end md:items-center justify-center p-0 md:p-4">
+      {selectedClass && (
+      <Modal open onOpenChange={(o) => { if (!o) setSelectedClassId(null); }} title="Detalhes do agendamento" className="items-end p-0 md:items-center md:p-4">
           <div className="bg-card dark:bg-slate-900 rounded-t-3xl md:rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-border/40 dark:border-slate-800/85 relative animate-scale-up flex flex-col gap-5 max-h-[90vh] md:max-h-none overflow-y-auto">
             {/* Close Button */}
             <button
@@ -682,8 +674,7 @@ export default function InstructorAgenda() {
               )}
             </div>
           </div>
-        </div>,
-        document.body
+      </Modal>
       )}
     </div>
   );

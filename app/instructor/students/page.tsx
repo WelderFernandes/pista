@@ -1,7 +1,7 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
@@ -26,12 +26,7 @@ export default function InstructorStudents() {
   const { students, addStudent } = useApp();
   const [search, setSearch] = useState("");
   const [showAddModal, setShowAddModal] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<StudentFormInputs>({
     resolver: zodResolver(studentSchema),
@@ -162,8 +157,7 @@ export default function InstructorStudents() {
       </section>
 
       {/* Add Student Modal */}
-      {showAddModal && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <Modal open={showAddModal} onOpenChange={(o) => { if (!o) setShowAddModal(false); }} title="Novo aluno">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
             <button
               onClick={() => setShowAddModal(false)}
@@ -280,9 +274,7 @@ export default function InstructorStudents() {
               </Button>
             </form>
           </div>
-        </div>,
-        document.body
-      )}
+      </Modal>
     </div>
   );
 }

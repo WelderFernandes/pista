@@ -1,7 +1,7 @@
 "use client";
 
+import { Modal } from "@/components/patterns/modal";
 import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { useApp } from "@/lib/context";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,12 +13,7 @@ import { formatCentsToBRL } from "@/lib/utils";
 export default function InstructorDashboard() {
   const { students, classes, confirmClass, completeClass, addClass, transactions } = useApp();
   const [showAddModal, setShowAddModal] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   // Form state
   const [selectedStudent, setSelectedStudent] = useState(students[0]?.id || "");
@@ -297,8 +292,7 @@ export default function InstructorDashboard() {
       </div>
 
       {/* Add Appointment Modal */}
-      {showAddModal && mounted && createPortal(
-        <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+      <Modal open={showAddModal} onOpenChange={(o) => { if (!o) setShowAddModal(false); }} title="Novo agendamento">
           <div className="bg-card dark:bg-slate-900 border border-border/50 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-w-md w-full relative animate-scale-up">
             <button
               onClick={() => setShowAddModal(false)}
@@ -396,9 +390,7 @@ export default function InstructorDashboard() {
               </Button>
             </form>
           </div>
-        </div>,
-        document.body
-      )}
+      </Modal>
     </div>
   );
 }
