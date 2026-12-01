@@ -26,7 +26,7 @@ export default function StudentAgenda() {
   const [classTime, setClassTime] = useState("14:00");
   const [meetingPoint, setMeetingPoint] = useState("Centro");
 
-  const student = students.find((s) => s.userId === session?.user?.id) || students.find((s) => s.id === "mariana-costa") || students[0];
+  const student = students.find((s) => s.userId === session?.user?.id);
   const studentClasses = classes.filter((c) => c.studentId === student?.id);
 
   const handleRequestClass = (e: React.FormEvent) => {

@@ -88,7 +88,10 @@ export function LoginForm() {
         password: data.password,
       });
       if (authError) {
-        throw new Error(authError.message || "E-mail ou senha incorretos.");
+        // Mensagens do Better Auth vêm em inglês; o usuário vê a versão em português.
+        if (authError.status === 400) throw new Error("Informe um e-mail válido.");
+        if (authError.status === 401 || authError.code === "INVALID_EMAIL_OR_PASSWORD") throw new Error("E-mail ou senha incorretos.");
+        throw new Error("Não foi possível entrar. Tente novamente.");
       }
 
       // Busca as organizações do usuário e define a primeira como ativa
