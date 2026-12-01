@@ -440,8 +440,14 @@ export default function InstructorsPage() {
                           />
                         ))}
                       </div>
-                      <span className="text-xs font-bold text-foreground">{inst.rating}</span>
-                      <span className="text-[10px] text-muted-foreground">({inst.reviewsCount} avaliações)</span>
+                      {inst.reviewsCount > 0 ? (
+                        <>
+                          <span className="text-xs font-bold text-foreground">{inst.rating}</span>
+                          <span className="text-[10px] text-muted-foreground">({inst.reviewsCount} avaliações)</span>
+                        </>
+                      ) : (
+                        <span className="text-[10px] text-muted-foreground">Sem avaliações</span>
+                      )}
                     </div>
 
                     {/* Categoria Tags */}

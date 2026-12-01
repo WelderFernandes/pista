@@ -27,7 +27,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
   const [mounted, setMounted] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  const student = students.find((s) => s.userId === session?.user?.id) || students.find((s) => s.id === "mariana-costa") || students[0];
+  const student = students.find((s) => s.userId === session?.user?.id);
 
   useEffect(() => {
     setTimeout(() => {

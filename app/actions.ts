@@ -381,21 +381,13 @@ export async function completeClassAction(classId: string) {
  */
 export async function payPendingPaymentAction(rawData: PaymentInput) {
   const data = paymentSchema.parse(rawData);
-  const memberInfo = await requireRole(["owner", "admin", "instructor", "student"]);
+  // Só a autoescola confirma recebimentos. O aluno não pode marcar a própria fatura como paga
+  // (antes podia, sem gateway de pagamento de verdade).
+  const memberInfo = await requireRole(["owner", "admin", "instructor"]);
   const tenantPrisma = getTenantPrisma(memberInfo.activeOrgId);
 
   if (data.amount <= 0) {
     throw new Error("O valor do pagamento deve ser maior que zero.");
-  }
-
-  // Se for estudante, garante que ele só pode pagar sua própria fatura
-  if (memberInfo.role === "student") {
-    const student = await tenantPrisma.student.findUnique({
-      where: { id: data.studentId },
-    });
-    if (!student || student.userId !== memberInfo.user.id) {
-      throw new Error("Não autorizado.");
-    }
   }
 
   return await tenantPrisma.$transaction(async (tx: any) => {
@@ -405,6 +397,11 @@ export async function payPendingPaymentAction(rawData: PaymentInput) {
 
     if (!student) {
       throw new Error("Estudante não encontrado.");
+    }
+
+    // Não recebe mais do que a fatura em aberto (evita saldo negativo)
+    if (data.amount > student.pendingPayment) {
+      throw new Error("O valor informado é maior que a fatura em aberto.");
     }
 
     // Cria a transação do tipo pagamento
@@ -558,8 +555,9 @@ export async function getPublicInstructors() {
       id: settings.organizationId,
       name: settings.organization.name,
       photo: settings.organization.logo || "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=120&h=120&fit=crop&q=80",
-      rating: ratingData.averageRating || 4.9,
-      reviewsCount: ratingData.totalRatings || 38,
+      // Sem avaliações reais, não inventa nota: o número fica zerado e a UI mostra "Sem avaliações".
+      rating: ratingData.totalRatings > 0 ? ratingData.averageRating : 0,
+      reviewsCount: ratingData.totalRatings,
       city: settings.city,
       neighborhoods: settings.neighborhoods,
       meetingPoints: settings.meetingPoints,
@@ -646,7 +644,12 @@ export async function inviteMemberAction(rawEmail: string, rawRole: string) {
     role: rawRole,
   });
 
-  const { activeOrgId, user } = await requireRole(["owner", "admin"]);
+  const { activeOrgId, user, role: inviterRole } = await requireRole(["owner", "admin"]);
+
+  // Admin não pode convidar owner: isso seria escalonamento de privilégio.
+  if (role === "owner" && inviterRole !== "owner") {
+    throw new Error("Apenas o proprietário pode convidar outro proprietário.");
+  }
 
   const invitation = await prisma.invitation.create({
     data: {

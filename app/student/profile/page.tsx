@@ -11,19 +11,12 @@ import { User as UserIcon } from "@phosphor-icons/react";
 
 export default function StudentProfile() {
   const { data: session } = useSession();
-  const { students, transactions, payPendingPayment } = useApp();
+  const { students, transactions } = useApp();
   const [showPixModal, setShowPixModal] = useState(false);
 
 
-  const student = students.find((s) => s.userId === session?.user?.id) || students.find((s) => s.id === "mariana-costa") || students[0];
+  const student = students.find((s) => s.userId === session?.user?.id);
   const studentPayments = transactions.filter((t) => student && (t.studentName.includes(student.name.split(" ")[0]) || t.studentName === student.name));
-
-  const handlePayPix = () => {
-    if (student) {
-      payPendingPayment({ studentId: student.id, amount: student.pendingPayment });
-      setShowPixModal(false);
-    }
-  };
 
   if (!student) return null;
 
@@ -159,12 +152,9 @@ export default function StudentProfile() {
             <p className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mb-1">Valor da fatura</p>
             <p className="text-2xl font-black text-blue-600 dark:text-blue-500 mb-6">{formatCentsToBRL(student.pendingPayment)}</p>
 
-            <button
-              onClick={handlePayPix}
-              className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-card dark:hover:bg-slate-100 text-foreground font-bold text-xs h-10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer rounded-xl uppercase tracking-wider text-[10px]"
-            >
-              Confirmar Pagamento Realizado
-            </button>
+            <p className="text-xs text-muted-foreground text-center">
+              Após o pagamento, a autoescola confirma o recebimento no sistema.
+            </p>
           </div>
       </Modal>
     </div>
